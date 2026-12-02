@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FourMelt (@four.melt) — Order Delicious Choco Jars</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            raspberry: {
+              DEFAULT: '#D84B6B',
+              light: '#E66885',
+              dark: '#BA3554',
+              soft: '#FDE8EE'
+            },
+            blush: {
+              cream: '#FFF8FA',
+              petal: '#FFE8EF',
+              silk: '#FFD4E2'
+            },
+            cocoa: {
+              espresso: '#2B141A',
+              rich: '#4D2218',
+              milk: '#8A482D',
+              caramel: '#C47D54'
+            }
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-top: #D84B6B;
+      --bg-mid: #CE4060;
+      --bg-bot: #BA3554;
+      --surface-glass: rgba(255, 248, 250, 0.86);
+      --surface-elevated: rgba(255, 250, 252, 0.95);
+      --border-specular: rgba(255, 255, 255, 0.85);
+      --ink-primary: #2B141A;
+      --ink-secondary: #6E444E;
+      --shadow-petal: 0 22px 46px -14px rgba(105, 18, 40, 0.30), 0 4px 12px -2px rgba(105, 18, 40, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      color: var(--ink-primary);
+      background-color: var(--bg-top);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(255, 205, 220, 0.32) 0%, transparent 42%),
+        radial-gradient(circle at 86% 26%, rgba(255, 178, 202, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(145, 24, 54, 0.36) 0%, transparent 55%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      background-attachment: fixed;
+    }
+
+    /* Typography Optical Discipline */
+    .poster-script {
+      font-family: 'Great Vibes', cursive;
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      text-shadow: 0 6px 24px rgba(108, 16, 40, 0.34);
+    }
+
+    .poster-display {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.025em;
+      text-shadow: 0 10px 28px rgba(98, 14, 36, 0.28);
+    }
+
+    .heading-display {
+      font-family: 'Playfair Display', Georgia, serif;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+
+    .tabular-price {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Floating Retro Pixel Square Backdrop (echoing poster) */
+    .pixel-tile-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .pixel-block {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow:
+        inset 4px 4px 0 rgba(255, 255, 255, 0.09),
+        inset -4px -4px 0 rgba(110, 18, 42, 0.14);
+      border-radius: 3px;
+    }
+
+    /* Apple-Grade Frosted Glass Materials */
+    .glass-nav {
+      background: rgba(255, 246, 249, 0.80);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      box-shadow: 0 10px 30px -8px rgba(105, 18, 40, 0.24), inset 0 1.5px 0 var(--border-specular);
+    }
+
+    .scroll-edge-mask {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding-top: max(12px, env(safe-area-inset-top));
+      background: linear-gradient(180deg, rgba(216, 75, 107, 0.82) 0%, rgba(216, 75, 107, 0.26) 70%, rgba(216, 75, 107, 0) 100%);
+    }
+
+    .frosted-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      box-shadow: var(--shadow-petal), inset 0 1.5px 0 var(--border-specular);
+      border-radius: 28px;
+    }
+
+    /* Tactile Zero-Latency Press Feedback */
+    .tactile-btn {
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, box-shadow 180ms ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .tactile-btn:active {
+      transform: scale(0.955);
+    }
+
+    /* Draggable Physics Elements */
+    .draggable-actor {
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+      will-change: transform;
+      transform-origin: center center;
+    }
+
+    .draggable-actor:active {
+      cursor: grabbing;
+    }
+
+    /* Background Scale-Down Stage when Modal Sheet is Active */
+    #app-stage {
+      transform-origin: center top;
+      will-change: transform, border-radius, filter;
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 420ms cubic-bezier(0.22, 1, 0.36, 1), filter 420ms ease;
+    }
+
+    body.sheet-open #app-stage {
+      transform: scale(0.962) translateY(6px);
+      border-radius: 28px;
+      filter: brightness(0.84);
+      pointer-events: none;
+    }
+
+    /* Floating Bottom Order Bag Pill Bar */
+    #floating-bag-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      z-index: 45;
+      padding: 0 16px;
+      pointer-events: none;
+      transform: translate3d(0, 140%, 0) scale(0.94);
+      opacity: 0;
+      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+    }
+
+    #floating-bag-bar.visible {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Fluid Gesture Bottom Sheet */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(43, 20, 26, 0.46);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sheet-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .fluid-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      max-width: 600px;
+      margin: 0 auto;
+      max-height: 92vh;
+      background: var(--surface-elevated);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border-top-left-radius: 32px;
+      border-top-right-radius: 32px;
+      box-shadow: 0 -18px 50px rgba(62, 12, 26, 0.34), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+      transform: translate3d(0, 105%, 0);
+      will-change: transform;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+    }
+
+    .sheet-grab-area {
+      touch-action: none;
+      cursor: grab;
+      padding: 12px 0 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .sheet-grab-area:active {
+      cursor: grabbing;
+    }
+
+    .sheet-grabber {
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(110, 68, 78, 0.28);
+    }
+
+    svg.pixel-art {
+      shape-rendering: crispEdges;
+    }
+
+    .ribbon-stitch {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(216, 75, 107, 0.30) 0px,
+        rgba(216, 75, 107, 0.30) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+      height: 2px;
+    }
+
+    /* Accessibility Preferences */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 140ms !important;
+        scroll-behavior: auto !important;
+      }
+      body.sheet-open #app-stage {
+        transform: none !important;
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .glass-nav, .frosted-card, .fluid-sheet, .sheet-backdrop {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .glass-nav, .frosted-card, .fluid-sheet {
+        background: #FFF8FA !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-cocoa-espresso">
+
+  <!-- Retro Pixel Square Tile Backdrop -->
+  <div class="pixel-tile-bg" aria-hidden="true">
+    <div class="pixel-block w-24 h-24 -top-4 left-4 rotate-12"></div>
+    <div class="pixel-block w-32 h-32 top-16 -right-8 -rotate-12"></div>
+    <div class="pixel-block w-16 h-16 top-64 left-10 rotate-6"></div>
+    <div class="pixel-block w-28 h-28 top-96 right-8 rotate-12"></div>
+    <div class="pixel-block w-20 h-20 bottom-40 left-6 -rotate-6"></div>
+    <div class="pixel-block w-36 h-36 -bottom-8 right-4 rotate-12"></div>
+  </div>
+
+  <!-- Main Viewport Stage -->
+  <div id="app-stage" class="relative z-10 min-h-screen flex flex-col pb-24">
+
+    <!-- Top Frosted Glass Navigation Bar -->
+    <header class="scroll-edge-mask px-4 sm:px-6">
+      <nav class="glass-nav max-w-4xl mx-auto rounded-full px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+        <!-- Brand Lockup -->
+        <a href="#top" class="flex items-center gap-2.5 pl-0.5 tactile-btn">
+       <div class="w-9 h-9 rounded-full overflow-hidden shadow-sm shrink-0 border border-[#BA3554]/25 bg-[#FDE4EC]">
+          <img
+            src="./fourmelt-logo.png"
+            alt="FourMelt Logo"
+            class="w-full h-full object-cover scale-[1.16]"
+          />
+        </div>
+          <div class="flex flex-col">
+            <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-cocoa-espresso leading-none">FourMelt</span>
+            <span class="text-[10px] font-bold text-raspberry-dark tracking-wide">@four.melt</span>
+          </div>
+        </a>
+
+        <!-- Social Pills (TikTok, Instagram, Facebook) -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <a
+            href="https://www.tiktok.com/@fourmelt_nyum?_r=1&_t=ZS-9Bth0DtXOYk"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="FourMelt TikTok"
+            class="tactile-btn px-2.5 sm:px-3 py-1.5 rounded-full bg-white/80 hover:bg-white text-cocoa-espresso text-[11px] font-extrabold flex items-center gap-1.5 shadow-sm">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+            <span class="hidden sm:inline">TikTok</span>
+          </a>
+
+          <a
+            href="https://www.instagram.com/four.melt?fqnt=ZzdjOTN1YXdkazZt"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="FourMelt Instagram"
+            class="tactile-btn px-2.5 sm:px-3 py-1.5 rounded-full bg-white/80 hover:bg-white text-cocoa-espresso text-[11px] font-extrabold flex items-center gap-1.5 shadow-sm">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span class="hidden sm:inline">Instagram</span>
+          </a>
+
+          <a
+            href="https://www.facebook.com/share/19kLceiqFs/?mibextid=wwXIfr"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="FourMelt Facebook"
+            class="tactile-btn px-2.5 sm:px-3 py-1.5 rounded-full bg-white/80 hover:bg-white text-cocoa-espresso text-[11px] font-extrabold flex items-center gap-1.5 shadow-sm">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+            <span class="hidden sm:inline">Facebook</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="top" class="flex-1">
+
+      <!-- 1. HERO STAGE: Poster Tribute + Interactive Spring Physics Playground -->
+      <section class="max-w-4xl mx-auto px-4 sm:px-6 pt-4 pb-8 sm:pt-6 sm:pb-12">
+        <div class="relative flex flex-col items-center text-center">
+
+          <!-- Brand Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-blush-cream text-xs font-extrabold tracking-wider mb-2.5 shadow-sm">
+            <span>🎀</span>
+            <span>FourMelt</span>
+            <span>✨</span>
+          </div>
+
+          <!-- Poster Typography Lockup -->
+          <div class="relative select-none">
+            <h1 class="flex flex-col items-center">
+              <span class="poster-script text-5xl sm:text-7xl md:text-8xl text-blush-cream z-20 -mb-3 sm:-mb-5 transform -rotate-2">
+                Delicious
+              </span>
+              <span class="poster-display text-6xl sm:text-8xl md:text-[7rem] uppercase text-[#FFF8FA] z-10">
+                DESSERT
+              </span>
+            </h1>
+          </div>
+
+          <!-- Draggable Physics Stage -->
+          <div id="hero-physics-stage" class="relative w-full max-w-md sm:max-w-lg h-[290px] sm:h-[330px] my-1 flex items-center justify-center">
+            <div class="absolute w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-pink-200/25 blur-2xl pointer-events-none"></div>
+
+            <!-- Draggable Pixel Spoon -->
+            <div
+              data-spring-actor="spoon"
+              style="--base-x: -90px; --base-y: -98px; --base-rot: -14deg;"
+              class="draggable-actor absolute z-20 p-2"
+              title="Drag or flick the spoon!">
+              <svg class="w-24 sm:w-28 h-auto pixel-art drop-shadow-lg" viewBox="0 0 28 20" fill="none">
+                <rect x="2" y="2" width="3" height="2" fill="#2B141A"/>
+                <rect x="1" y="3" width="2" height="2" fill="#2B141A"/>
+                <rect x="5" y="3" width="3" height="2" fill="#2B141A"/>
+                <rect x="3" y="4" width="3" height="2" fill="#7D4427"/>
+                <rect x="6" y="5" width="3" height="2" fill="#9E5B37"/>
+                <rect x="8" y="6" width="3" height="2" fill="#7D4427"/>
+                <rect x="10" y="7" width="3" height="2" fill="#9E5B37"/>
+                <rect x="3" y="3" width="2" height="1" fill="#B6724C"/>
+                <rect x="4" y="6" width="4" height="1" fill="#2B141A"/>
+                <rect x="7" y="7" width="3" height="1" fill="#2B141A"/>
+                <rect x="9" y="8" width="3" height="1" fill="#2B141A"/>
+                <rect x="8" y="5" width="3" height="1" fill="#2B141A"/>
+                <rect x="11" y="6" width="2" height="1" fill="#2B141A"/>
+                <rect x="13" y="8" width="6" height="1" fill="#2B141A"/>
+                <rect x="12" y="9" width="2" height="3" fill="#2B141A"/>
+                <rect x="14" y="9" width="6" height="5" fill="#D5D9E0"/>
+                <rect x="15" y="10" width="4" height="2" fill="#FFFFFF"/>
+                <rect x="20" y="9" width="2" height="5" fill="#AEB5C0"/>
+                <rect x="22" y="10" width="1" height="4" fill="#2B141A"/>
+                <rect x="13" y="12" width="1" height="2" fill="#2B141A"/>
+                <rect x="14" y="14" width="8" height="1" fill="#2B141A"/>
+                <rect x="15" y="15" width="6" height="1" fill="#2B141A"/>
+              </svg>
+            </div>
+
+            <!-- Draggable Bitten Chocolate Bar (Left) -->
+            <div
+              data-spring-actor="choco-left"
+              style="--base-x: -128px; --base-y: 48px; --base-rot: -26deg;"
+              class="draggable-actor absolute z-20 p-2"
+              title="Drag or flick the chocolate bar!">
+              <svg class="w-24 sm:w-28 h-auto pixel-art drop-shadow-xl" viewBox="0 0 24 16" fill="none">
+                <rect x="2" y="2" width="18" height="12" fill="#2B141A"/>
+                <rect x="3" y="3" width="16" height="10" fill="#4D2218"/>
+                <rect x="4" y="4" width="4" height="3" fill="#8A482D"/>
+                <rect x="4" y="4" width="3" height="1" fill="#A85A3B"/>
+                <rect x="9" y="4" width="4" height="3" fill="#8A482D"/>
+                <rect x="9" y="4" width="3" height="1" fill="#A85A3B"/>
+                <rect x="14" y="4" width="4" height="3" fill="#8A482D"/>
+                <rect x="14" y="4" width="3" height="1" fill="#A85A3B"/>
+                <rect x="4" y="9" width="4" height="3" fill="#6E331D"/>
+                <rect x="9" y="9" width="4" height="3" fill="#6E331D"/>
+                <rect x="14" y="9" width="3" height="3" fill="#6E331D"/>
+                <rect x="18" y="8" width="2" height="4" fill="#D44868"/>
+              </svg>
+            </div>
+
+            <!-- Draggable Chocolate Bar (Right) -->
+            <div
+              data-spring-actor="choco-right"
+              style="--base-x: 126px; --base-y: -22px; --base-rot: 24deg;"
+              class="draggable-actor absolute z-20 p-2"
+              title="Drag or flick the chocolate bar!">
+              <svg class="w-24 sm:w-28 h-auto pixel-art drop-shadow-xl" viewBox="0 0 24 16" fill="none">
+                <rect x="2" y="2" width="20" height="12" fill="#2B141A"/>
+                <rect x="3" y="3" width="18" height="10" fill="#4D2218"/>
+                <rect x="4" y="4" width="4" height="3" fill="#8A482D"/>
+                <rect x="4" y="4" width="3" height="1" fill="#B06243"/>
+                <rect x="10" y="4" width="4" height="3" fill="#8A482D"/>
+                <rect x="10" y="4" width="3" height="1" fill="#B06243"/>
+                <rect x="16" y="4" width="4" height="3" fill="#8A482D"/>
+                <rect x="16" y="4" width="3" height="1" fill="#B06243"/>
+                <rect x="4" y="9" width="4" height="3" fill="#6E331D"/>
+                <rect x="10" y="9" width="4" height="3" fill="#6E331D"/>
+                <rect x="16" y="9" width="4" height="3" fill="#6E331D"/>
+              </svg>
+            </div>
+
+            <!-- CENTERPIECE: Draggable Overflowing Choco Jar with Pastel-Pink Pixel Ribbon Bow + Mascot -->
+            <div
+              data-spring-actor="jar"
+              style="--base-x: 0px; --base-y: 6px; --base-rot: 0deg;"
+              class="draggable-actor relative z-30 p-2"
+              title="Drag or flick the FourMelt Jar!">
+              <svg class="w-36 sm:w-44 h-auto pixel-art drop-shadow-2xl" viewBox="0 0 36 46" fill="none">
+                <!-- Overflowing Koko Ball Crunch & Melted Callebaut Crown -->
+                <rect x="14" y="2" width="8" height="2" fill="#4D2218"/>
+                <rect x="12" y="4" width="12" height="2" fill="#8A482D"/>
+                <rect x="15" y="3" width="3" height="2" fill="#C47D54"/>
+                <rect x="19" y="4" width="3" height="2" fill="#3B160D"/>
+                <rect x="10" y="6" width="16" height="2" fill="#6B311C"/>
+                <rect x="12" y="6" width="4" height="1" fill="#D6946F"/>
+                <rect x="18" y="6" width="5" height="1" fill="#2B141A"/>
+
+                <!-- Jar Lid Collar -->
+                <rect x="9" y="8" width="18" height="2" fill="#2B141A"/>
+                <rect x="8" y="10" width="20" height="2" fill="#783922"/>
+                <rect x="10" y="10" width="6" height="1" fill="#C47D54"/>
+                <rect x="9" y="12" width="18" height="2" fill="#2B141A"/>
+                <rect x="8" y="14" width="20" height="2" fill="#69301B"/>
+
+                <!-- Cup Body -->
+                <rect x="7" y="16" width="22" height="2" fill="#2B141A"/>
+                <rect x="6" y="18" width="24" height="22" fill="#2B141A"/>
+                <rect x="7" y="40" width="22" height="2" fill="#2B141A"/>
+
+                <!-- Melted Chocolate Sauce Fill -->
+                <rect x="8" y="18" width="20" height="21" fill="#4D2218"/>
+                <rect x="9" y="20" width="18" height="18" fill="#3B170F"/>
+
+                <!-- Milk Choco Swirl Drip -->
+                <rect x="8" y="18" width="20" height="3" fill="#D69C78"/>
+                <rect x="9" y="21" width="4" height="3" fill="#D69C78"/>
+                <rect x="15" y="21" width="3" height="2" fill="#D69C78"/>
+                <rect x="21" y="21" width="5" height="3" fill="#D69C78"/>
+                <rect x="10" y="24" width="2" height="2" fill="#D69C78"/>
+
+                <!-- Specular Highlight -->
+                <rect x="9" y="19" width="2" height="17" fill="#FFF8FA"/>
+                <rect x="11" y="20" width="1" height="8" fill="#F4C7B2"/>
+                <rect x="25" y="20" width="2" height="18" fill="#240D11"/>
+
+                <!-- Cute Pastel-Pink Pixel Ribbon Bow -->
+                <rect x="20" y="26" width="2" height="2" fill="#FF85A6"/>
+                <rect x="24" y="26" width="2" height="2" fill="#FF85A6"/>
+                <rect x="21" y="27" width="4" height="2" fill="#FFB8CC"/>
+                <rect x="22" y="27" width="2" height="2" fill="#FFF8FA"/>
+                <rect x="20" y="29" width="2" height="2" fill="#FF6B93"/>
+                <rect x="24" y="29" width="2" height="2" fill="#FF6B93"/>
+              </svg>
+
+              <!-- Cheering Pixel Mascot -->
+              <svg class="w-12 sm:w-14 h-auto pixel-art absolute -left-5 bottom-1 pointer-events-none drop-shadow-md" viewBox="0 0 16 22" fill="none">
+                <rect x="5" y="1" width="6" height="2" fill="#2B141A"/>
+                <rect x="4" y="2" width="8" height="3" fill="#2B141A"/>
+                <rect x="5" y="4" width="6" height="4" fill="#F4B692"/>
+                <rect x="6" y="5" width="1" height="1" fill="#2B141A"/>
+                <rect x="9" y="5" width="1" height="1" fill="#2B141A"/>
+                <rect x="5" y="6" width="1" height="1" fill="#FF7B9C"/>
+                <rect x="10" y="6" width="1" height="1" fill="#FF7B9C"/>
+                <rect x="7" y="6" width="2" height="2" fill="#BA3554"/>
+                <rect x="2" y="6" width="2" height="4" fill="#F4B692"/>
+                <rect x="12" y="6" width="2" height="4" fill="#F4B692"/>
+                <rect x="4" y="9" width="8" height="5" fill="#E64A66"/>
+                <rect x="7" y="9" width="2" height="5" fill="#FFD6E0"/>
+                <rect x="5" y="14" width="2" height="4" fill="#6889B5"/>
+                <rect x="9" y="14" width="2" height="4" fill="#6889B5"/>
+                <rect x="4" y="18" width="3" height="2" fill="#4D2218"/>
+                <rect x="9" y="18" width="3" height="2" fill="#4D2218"/>
+              </svg>
+            </div>
+
+            <!-- Pixel Sparkles -->
+            <svg class="w-5 h-5 pixel-art absolute top-6 right-12 sm:right-20 text-white/90 pointer-events-none animate-pulse" viewBox="0 0 9 9" fill="none">
+              <rect x="4" y="0" width="1" height="9" fill="currentColor"/>
+              <rect x="0" y="4" width="9" height="1" fill="currentColor"/>
+              <rect x="3" y="3" width="3" height="3" fill="#FFE3EC"/>
+            </svg>
+          </div>
+
+          <!-- Poster Slogan & @four.melt Handle -->
+          <p class="text-blush-cream text-base sm:text-lg font-bold tracking-wide drop-shadow-sm">
+            made by four, melted for you
+          </p>
+
+          <div class="mt-3 flex flex-wrap items-center justify-center gap-2.5">
+            <span class="px-4 py-1.5 rounded-full bg-white/15 border border-[#F7C59F]/70 text-blush-cream text-xs font-extrabold backdrop-blur-md">
+              @four.melt
+            </span>
+            <span class="px-3.5 py-1.5 rounded-full bg-blush-cream/90 text-raspberry-dark text-xs font-extrabold shadow-sm">
+              📍 Pickup: UPTM &amp; Tmn Shamelin • 🛵 Delivery / COD
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ORDER MENU SECTION (STRICTLY 2 VARIATIONS, NO TOPPINGS) -->
+      <section id="order-menu" class="max-w-4xl mx-auto px-4 sm:px-6 pb-8">
+        <div class="text-center mb-6">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-blush-cream/90 text-raspberry-dark text-[11px] font-extrabold uppercase tracking-wider shadow-sm mb-2">
+            Pure Melted Perfection • Zero Toppings
+          </span>
+          <h2 class="heading-display text-3xl sm:text-5xl font-black text-blush-cream drop-shadow">
+            Choose Your Choco Jar
+          </h2>
+          <p class="text-blush-cream/90 text-xs sm:text-sm max-w-md mx-auto mt-1.5">
+            Tap <strong>+</strong> to add jars to your order bag, then checkout via WhatsApp or Google Form.
+          </p>
+        </div>
+
+        <!-- 2 Variations Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <!-- VARIATION 1: CHOCOLATE (RM 5) -->
+          <article class="frosted-card p-5 sm:p-6 flex flex-col justify-between gap-5 relative overflow-hidden">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                  <!-- Custom Dark Callebaut 811 Cup Illustration -->
+                  <div class="w-20 h-24 rounded-2xl bg-gradient-to-b from-white to-pink-100/90 flex items-center justify-center shadow-inner shrink-0">
+                    <svg class="w-16 h-20 pixel-art drop-shadow-md" viewBox="0 0 36 46" fill="none">
+                      <rect x="12" y="3" width="12" height="2" fill="#4D2218"/>
+                      <rect x="10" y="5" width="16" height="2" fill="#6E331D"/>
+                      <rect x="8" y="8" width="20" height="2" fill="#2B141A"/>
+                      <rect x="7" y="10" width="22" height="3" fill="#EAEAEA"/>
+                      <rect x="8" y="13" width="20" height="2" fill="#2B141A"/>
+                      <rect x="7" y="15" width="22" height="24" fill="#2B141A"/>
+                      <rect x="8" y="39" width="20" height="2" fill="#2B141A"/>
+                      <!-- Deep Dark Callebaut 811 Fill -->
+                      <rect x="9" y="16" width="18" height="22" fill="#3B170F"/>
+                      <rect x="10" y="18" width="16" height="19" fill="#290F09"/>
+                      <!-- Koko Ball Crunch Dots visible through clear 8oz cup -->
+                      <rect x="11" y="22" width="3" height="3" fill="#5E2D1B"/>
+                      <rect x="17" y="25" width="3" height="3" fill="#5E2D1B"/>
+                      <rect x="12" y="30" width="3" height="3" fill="#5E2D1B"/>
+                      <rect x="19" y="32" width="3" height="3" fill="#5E2D1B"/>
+                      <!-- Specular Cup Highlight -->
+                      <rect x="10" y="17" width="2" height="19" fill="#FFF8FA"/>
+                      <!-- Pink Bow -->
+                      <rect x="20" y="25" width="2" height="2" fill="#FF85A6"/>
+                      <rect x="24" y="25" width="2" height="2" fill="#FF85A6"/>
+                      <rect x="21" y="26" width="4" height="2" fill="#FFB8CC"/>
+                    </svg>
+                  </div>
+
+                  <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 text-[11px] font-extrabold">
+                      Callebaut 811 • 54.5% Cocoa
+                    </span>
+                    <h3 class="font-display font-black text-2xl text-cocoa-espresso mt-1">
+                      Chocolate
+                    </h3>
+                    <div class="text-2xl font-black text-raspberry-dark tabular-price mt-0.5">
+                      RM 5<span class="text-xs font-bold text-cocoa-espresso/60"> / 8oz cup</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm text-cocoa-espresso/80 mt-3.5 leading-relaxed">
+                Rich dark chocolate sauce crafted with <strong>Callebaut 811 (54.5% cocoa)</strong> poured warm over crunchy <strong>Koko Ball</strong> cereal puffs. Pure, unadulterated dark melt with zero extra toppings.
+              </p>
+            </div>
+
+            <!-- Instant Stepper Control -->
+            <div class="pt-2 border-t border-cocoa-espresso/10 flex items-center justify-between gap-3">
+              <span class="text-xs font-extrabold text-cocoa-espresso/70">Select Quantity</span>
+
+              <div class="flex items-center gap-2 bg-white rounded-full p-1.5 shadow-sm border border-pink-100">
+                <button
+                  type="button"
+                  onclick="updateQty('chocolate', -1)"
+                  aria-label="Decrease Chocolate quantity"
+                  class="tactile-btn w-9 h-9 rounded-full bg-pink-50 hover:bg-pink-100 text-cocoa-espresso font-black text-base flex items-center justify-center">
+                  −
+                </button>
+                <span id="qty-chocolate" class="w-8 text-center text-base font-black text-cocoa-espresso tabular-price">
+                  0
+                </span>
+                <button
+                  type="button"
+                  onclick="updateQty('chocolate', 1)"
+                  aria-label="Increase Chocolate quantity"
+                  class="tactile-btn w-9 h-9 rounded-full bg-gradient-to-r from-[#E66885] to-[#BA3554] text-white font-black text-base flex items-center justify-center shadow-sm">
+                  +
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- VARIATION 2: MILK CHOCOLATE (RM 6) -->
+          <article class="frosted-card p-5 sm:p-6 flex flex-col justify-between gap-5 relative overflow-hidden">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                  <!-- Custom Creamy Milk Callebaut 823 Cup Illustration -->
+                  <div class="w-20 h-24 rounded-2xl bg-gradient-to-b from-white to-pink-100/90 flex items-center justify-center shadow-inner shrink-0">
+                    <svg class="w-16 h-20 pixel-art drop-shadow-md" viewBox="0 0 36 46" fill="none">
+                      <rect x="12" y="3" width="12" height="2" fill="#783D24"/>
+                      <rect x="10" y="5" width="16" height="2" fill="#9E5636"/>
+                      <rect x="8" y="8" width="20" height="2" fill="#2B141A"/>
+                      <rect x="7" y="10" width="22" height="3" fill="#EAEAEA"/>
+                      <rect x="8" y="13" width="20" height="2" fill="#2B141A"/>
+                      <rect x="7" y="15" width="22" height="24" fill="#2B141A"/>
+                      <rect x="8" y="39" width="20" height="2" fill="#2B141A"/>
+                      <!-- Silky Belgian Milk Callebaut 823 Fill -->
+                      <rect x="9" y="16" width="18" height="22" fill="#7D4127"/>
+                      <rect x="10" y="18" width="16" height="19" fill="#6B351E"/>
+                      <!-- Koko Ball Crunch Dots -->
+                      <rect x="11" y="22" width="3" height="3" fill="#9E5838"/>
+                      <rect x="17" y="25" width="3" height="3" fill="#9E5838"/>
+                      <rect x="12" y="30" width="3" height="3" fill="#9E5838"/>
+                      <rect x="19" y="32" width="3" height="3" fill="#9E5838"/>
+                      <!-- Creamy Swirl -->
+                      <rect x="9" y="16" width="18" height="3" fill="#D9A382"/>
+                      <!-- Specular Cup Highlight -->
+                      <rect x="10" y="17" width="2" height="19" fill="#FFF8FA"/>
+                      <!-- Pink Bow -->
+                      <rect x="20" y="25" width="2" height="2" fill="#FF85A6"/>
+                      <rect x="24" y="25" width="2" height="2" fill="#FF85A6"/>
+                      <rect x="21" y="26" width="4" height="2" fill="#FFB8CC"/>
+                    </svg>
+                  </div>
+
+                  <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-pink-100 text-raspberry-dark text-[11px] font-extrabold">
+                      🎀 Callebaut 823 • Creamy Milk
+                    </span>
+                    <h3 class="font-display font-black text-2xl text-cocoa-espresso mt-1">
+                      Milk Chocolate
+                    </h3>
+                    <div class="text-2xl font-black text-raspberry-dark tabular-price mt-0.5">
+                      RM 6<span class="text-xs font-bold text-cocoa-espresso/60"> / 8oz cup</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm text-cocoa-espresso/80 mt-3.5 leading-relaxed">
+                Silky, creamy Belgian milk chocolate sauce crafted with <strong>Callebaut 823</strong> poured warm over crunchy <strong>Koko Ball</strong> cereal puffs. Extra smooth, sweet, and zero extra toppings.
+              </p>
+            </div>
+
+            <!-- Instant Stepper Control -->
+            <div class="pt-2 border-t border-cocoa-espresso/10 flex items-center justify-between gap-3">
+              <span class="text-xs font-extrabold text-cocoa-espresso/70">Select Quantity</span>
+
+              <div class="flex items-center gap-2 bg-white rounded-full p-1.5 shadow-sm border border-pink-100">
+                <button
+                  type="button"
+                  onclick="updateQty('milk-chocolate', -1)"
+                  aria-label="Decrease Milk Chocolate quantity"
+                  class="tactile-btn w-9 h-9 rounded-full bg-pink-50 hover:bg-pink-100 text-cocoa-espresso font-black text-base flex items-center justify-center">
+                  −
+                </button>
+                <span id="qty-milk-chocolate" class="w-8 text-center text-base font-black text-cocoa-espresso tabular-price">
+                  0
+                </span>
+                <button
+                  type="button"
+                  onclick="updateQty('milk-chocolate', 1)"
+                  aria-label="Increase Milk Chocolate quantity"
+                  class="tactile-btn w-9 h-9 rounded-full bg-gradient-to-r from-[#E66885] to-[#BA3554] text-white font-black text-base flex items-center justify-center shadow-sm">
+                  +
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 3. COMPACT VISUAL STRIP: "WHAT'S INSIDE EVERY JAR" -->
+      <section class="max-w-4xl mx-auto px-4 sm:px-6 pb-10">
+        <div class="frosted-card p-5 sm:p-6">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-raspberry-dark">Exact Recipe &amp; Packaging</span>
+              <h3 class="heading-display text-xl sm:text-2xl font-black text-cocoa-espresso">
+                What’s Inside Every Jar
+              </h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-pink-100/90 text-raspberry-dark text-[11px] font-extrabold">
+              ✨ No Toppings • 100% Pure Crunch &amp; Melt
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <!-- Spec 1: Callebaut 811 & 823 -->
+            <div class="rounded-2xl bg-white/85 p-4 border border-pink-100/80 flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-100/90 text-amber-950 flex items-center justify-center text-lg shrink-0 font-bold">
+                🍫
+              </div>
+              <div>
+                <h4 class="font-extrabold text-xs sm:text-sm text-cocoa-espresso">
+                  Callebaut 811 &amp; 823 Sauce
+                </h4>
+                <p class="text-[11px] text-cocoa-espresso/75 mt-1 leading-relaxed">
+                  Real Belgian couverture chocolate base—<strong>811 (54.5% Dark)</strong> for Chocolate &amp; <strong>823 (Creamy Milk)</strong> for Milk Chocolate.
+                </p>
+              </div>
+            </div>
+
+            <!-- Spec 2: Crunchy Koko Ball -->
+            <div class="rounded-2xl bg-white/85 p-4 border border-pink-100/80 flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-orange-100/90 text-orange-950 flex items-center justify-center text-lg shrink-0 font-bold">
+                🥣
+              </div>
+              <div>
+                <h4 class="font-extrabold text-xs sm:text-sm text-cocoa-espresso">
+                  Crunchy Koko Ball Cereal
+                </h4>
+                <p class="text-[11px] text-cocoa-espresso/75 mt-1 leading-relaxed">
+                  Crispy chocolate cereal puffs that stay crunchy in warm melted sauce—no extra toppings needed.
+                </p>
+              </div>
+            </div>
+
+            <!-- Spec 3: 8oz (236ml) EC 230/PK8 Cup -->
+            <div class="rounded-2xl bg-white/85 p-4 border border-pink-100/80 flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-pink-100/90 text-raspberry-dark flex items-center justify-center text-lg shrink-0 font-bold">
+                🥤
+              </div>
+              <div>
+                <h4 class="font-extrabold text-xs sm:text-sm text-cocoa-espresso">
+                  8oz (236ml) Food-Safe Cup
+                </h4>
+                <p class="text-[11px] text-cocoa-espresso/75 mt-1 leading-relaxed">
+                  Clear <strong>EC 230 / PK8</strong> Bekas Dadih cup—food-grade, microwave-safe, eco-friendly, and sealed with a secure lid.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER WITH SOCIAL LINKS -->
+    <footer class="max-w-4xl mx-auto w-full px-4 sm:px-6 pt-2 pb-10 text-center text-blush-cream">
+      <div class="ribbon-stitch max-w-xs mx-auto mb-5 opacity-60"></div>
+      <p class="poster-script text-3xl sm:text-4xl text-blush-cream">FourMelt</p>
+      <p class="text-xs font-semibold text-blush-cream/90 mt-1">
+        made by four, melted for you • Pickup at UPTM Campus &amp; Taman Shamelin Perkasa
+      </p>
+
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+        <a
+          href="https://www.tiktok.com/@fourmelt_nyum?_r=1&_t=ZS-9Bth0DtXOYk"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tactile-btn px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-extrabold text-blush-cream">
+          TikTok @fourmelt_nyum
+        </a>
+        <a
+          href="https://www.instagram.com/four.melt?fqnt=ZzdjOTN1YXdkazZt"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tactile-btn px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-extrabold text-blush-cream">
+          Instagram @four.melt
+        </a>
+        <a
+          href="https://www.facebook.com/share/19kLceiqFs/?mibextid=wwXIfr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tactile-btn px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-extrabold text-blush-cream">
+          Facebook FourMelt
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- FLOATING BOTTOM ORDER BAG PILL BAR -->
+  <div id="floating-bag-bar">
+    <div class="max-w-xl mx-auto rounded-full bg-cocoa-espresso/95 backdrop-blur-xl text-blush-cream p-2 pl-4 shadow-2xl border border-white/15 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span id="floating-bag-count" class="w-8 h-8 rounded-full bg-gradient-to-r from-[#E66885] to-[#BA3554] text-white text-xs font-black flex items-center justify-center shrink-0 tabular-price shadow">
+          0
+        </span>
+        <div class="truncate">
+          <div class="text-xs font-bold text-blush-cream/80 leading-tight">Your Order Bag</div>
+          <div id="floating-bag-total" class="text-base font-black text-white tabular-price leading-tight">
+            RM 0.00
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="openOrderSheet()"
+        class="tactile-btn px-5 py-2.5 rounded-full bg-blush-cream text-cocoa-espresso font-black text-xs sm:text-sm shadow-md hover:bg-white flex items-center gap-1.5 shrink-0">
+        <span>Checkout</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SHEET BACKDROP -->
+  <div id="sheet-backdrop" class="sheet-backdrop" aria-hidden="true"></div>
+
+  <!-- INTERACTIVE ORDER SHEET (GESTURE-DRIVEN BOTTOM DRAWER) -->
+  <aside
+    id="order-sheet"
+    class="fluid-sheet"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="order-sheet-title">
+    <!-- 1:1 Pointer Drag Handle -->
+    <div class="sheet-grab-area" id="sheet-drag-handle">
+      <div class="sheet-grabber"></div>
+    </div>
+
+    <div class="px-5 sm:px-7 pb-3 flex items-center justify-between gap-3">
+      <div>
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-raspberry-soft text-raspberry-dark text-[11px] font-extrabold uppercase tracking-wider">
+          @four.melt • Order Checkout
+        </span>
+        <h3 id="order-sheet-title" class="heading-display text-2xl font-black text-cocoa-espresso mt-0.5">
+          Your Order Bag 🎀
+        </h3>
+      </div>
+      <button
+        type="button"
+        onclick="closeOrderSheet()"
+        aria-label="Close order sheet"
+        class="tactile-btn w-9 h-9 rounded-full bg-cocoa-espresso/10 hover:bg-cocoa-espresso/15 flex items-center justify-center text-cocoa-espresso font-bold">
+        ✕
+      </button>
+    </div>
+
+    <!-- Scrollable Order Body -->
+    <div class="px-5 sm:px-7 overflow-y-auto flex-1 space-y-4 py-2">
+
+      <!-- Live Item List with +/- Adjusters -->
+      <div class="space-y-2.5" id="sheet-items-container">
+        <!-- Chocolate Row -->
+        <div class="p-3.5 rounded-2xl bg-white/90 border border-pink-100 shadow-sm flex items-center justify-between gap-3">
+          <div>
+            <div class="font-extrabold text-sm text-cocoa-espresso">Chocolate (Callebaut 811)</div>
+            <div class="text-xs font-bold text-raspberry-dark tabular-price">RM 5.00 / cup</div>
+          </div>
+          <div class="flex items-center gap-2 bg-pink-50 rounded-full p-1">
+            <button type="button" onclick="updateQty('chocolate', -1)" class="tactile-btn w-8 h-8 rounded-full bg-white text-cocoa-espresso font-black text-sm shadow-sm">−</button>
+            <span id="sheet-qty-chocolate" class="w-7 text-center text-sm font-black text-cocoa-espresso tabular-price">0</span>
+            <button type="button" onclick="updateQty('chocolate', 1)" class="tactile-btn w-8 h-8 rounded-full bg-raspberry text-white font-black text-sm shadow-sm">+</button>
+          </div>
+        </div>
+
+        <!-- Milk Chocolate Row -->
+        <div class="p-3.5 rounded-2xl bg-white/90 border border-pink-100 shadow-sm flex items-center justify-between gap-3">
+          <div>
+            <div class="font-extrabold text-sm text-cocoa-espresso">Milk Chocolate (Callebaut 823)</div>
+            <div class="text-xs font-bold text-raspberry-dark tabular-price">RM 6.00 / cup</div>
+          </div>
+          <div class="flex items-center gap-2 bg-pink-50 rounded-full p-1">
+            <button type="button" onclick="updateQty('milk-chocolate', -1)" class="tactile-btn w-8 h-8 rounded-full bg-white text-cocoa-espresso font-black text-sm shadow-sm">−</button>
+            <span id="sheet-qty-milk-chocolate" class="w-7 text-center text-sm font-black text-cocoa-espresso tabular-price">0</span>
+            <button type="button" onclick="updateQty('milk-chocolate', 1)" class="tactile-btn w-8 h-8 rounded-full bg-raspberry text-white font-black text-sm shadow-sm">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fulfilment Segmented Control -->
+      <div>
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-cocoa-espresso/75 mb-2">
+          1. Fulfilment Method
+        </label>
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-full bg-pink-100/80">
+          <button
+            type="button"
+            id="seg-pickup"
+            onclick="setFulfilment('pickup')"
+            class="tactile-btn py-2.5 px-3 rounded-full bg-white text-cocoa-espresso font-extrabold text-xs sm:text-sm shadow-sm">
+            🛍️ Pickup (Free)
+          </button>
+          <button
+            type="button"
+            id="seg-delivery"
+            onclick="setFulfilment('delivery')"
+            class="tactile-btn py-2.5 px-3 rounded-full text-cocoa-espresso/75 font-extrabold text-xs sm:text-sm">
+            🛵 Delivery / COD
+          </button>
+        </div>
+
+        <!-- Pickup Radio Chips -->
+        <div id="pickup-options-box" class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button
+            type="button"
+            id="chip-uptm"
+            onclick="setPickupSpot('UPTM Campus')"
+            class="tactile-btn p-3 rounded-2xl border-2 border-raspberry bg-raspberry-soft/75 text-left">
+            <div class="text-xs font-extrabold text-cocoa-espresso">🎓 UPTM Campus</div>
+            <div class="text-[11px] text-cocoa-espresso/70 mt-0.5">Free Campus Handover</div>
+          </button>
+          <button
+            type="button"
+            id="chip-shamelin"
+            onclick="setPickupSpot('Taman Shamelin Perkasa')"
+            class="tactile-btn p-3 rounded-2xl border-2 border-transparent bg-white/85 text-left">
+            <div class="text-xs font-extrabold text-cocoa-espresso">📍 Taman Shamelin Perkasa</div>
+            <div class="text-[11px] text-cocoa-espresso/70 mt-0.5">Cheras, KL • Free Pickup</div>
+          </button>
+        </div>
+
+        <!-- Delivery / COD Banner & Address Input -->
+        <div id="delivery-options-box" class="mt-3 hidden space-y-2.5">
+          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200/80 text-xs text-amber-950 font-semibold leading-relaxed">
+            🛵 <strong>Delivery / COD available</strong> — fee charged according to location (confirmed by Nely via WhatsApp).
+          </div>
+          <div>
+            <label for="input-address" class="block text-[11px] font-extrabold text-cocoa-espresso/75 mb-1">
+              Delivery Location / Address *
+            </label>
+            <input
+              id="input-address"
+              type="text"
+              placeholder="e.g. Pandan Perdana / Kolej Kediaman / Street & Postcode"
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-pink-200 text-sm text-cocoa-espresso focus:outline-none focus:border-raspberry" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer Details -->
+      <div class="space-y-2.5">
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-cocoa-espresso/75">
+          2. Your Details
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="input-name" class="block text-[11px] font-bold text-cocoa-espresso/70 mb-1">Name *</label>
+            <input
+              id="input-name"
+              type="text"
+              placeholder="e.g. Aina / Sarah"
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-pink-200 text-sm text-cocoa-espresso focus:outline-none focus:border-raspberry" />
+          </div>
+          <div>
+            <label for="input-phone" class="block text-[11px] font-bold text-cocoa-espresso/70 mb-1">Phone / WhatsApp *</label>
+            <input
+              id="input-phone"
+              type="tel"
+              placeholder="e.g. 012-3456789"
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-pink-200 text-sm text-cocoa-espresso focus:outline-none focus:border-raspberry" />
+          </div>
+        </div>
+        <div>
+          <label for="input-notes" class="block text-[11px] font-bold text-cocoa-espresso/70 mb-1">Notes (Optional)</label>
+          <input
+            id="input-notes"
+            type="text"
+            placeholder="e.g. Preferred pickup time after 2pm"
+            class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-pink-200 text-sm text-cocoa-espresso focus:outline-none focus:border-raspberry" />
+        </div>
+      </div>
+
+      <!-- Optional Seller Google Sheets Sync Settings (Collapsible) -->
+      <details class="rounded-2xl bg-white/75 border border-pink-100 p-3 text-xs">
+        <summary class="font-extrabold text-cocoa-espresso/80 cursor-pointer select-none flex items-center justify-between">
+          <span>⚙️ Google Sheets Direct Sync Settings (Seller Setup)</span>
+          <span class="text-[11px] text-raspberry-dark">Optional</span>
+        </summary>
+        <div class="mt-3 space-y-2.5 text-[11px] text-cocoa-espresso/75">
+          <p>
+            By default, <strong>"Log Order to Google Form"</strong> copies your formatted order summary and opens the official Google Form. To enable silent 1-click background logging directly into your Google Sheet, paste your Google Form <code>entry.XXXX</code> field IDs or Apps Script Web App URL below:
+          </p>
+          <input id="cfg-script-url" type="url" placeholder="Apps Script Web App URL (optional)" class="w-full px-3 py-2 rounded-xl bg-white border border-pink-200 text-xs" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="cfg-entry-name" type="text" placeholder="entry.XXXX (Name)" class="w-full px-3 py-2 rounded-xl bg-white border border-pink-200 text-xs" />
+            <input id="cfg-entry-phone" type="text" placeholder="entry.XXXX (Phone)" class="w-full px-3 py-2 rounded-xl bg-white border border-pink-200 text-xs" />
+            <input id="cfg-entry-items" type="text" placeholder="entry.XXXX (Order Items)" class="w-full px-3 py-2 rounded-xl bg-white border border-pink-200 text-xs" />
+            <input id="cfg-entry-fulfilment" type="text" placeholder="entry.XXXX (Fulfilment)" class="w-full px-3 py-2 rounded-xl bg-white border border-pink-200 text-xs" />
+          </div>
+          <button type="button" onclick="saveSheetConfig()" class="tactile-btn px-3.5 py-1.5 rounded-full bg-cocoa-espresso text-white font-bold text-[11px]">
+            Save Sync Config
+          </button>
+        </div>
+      </details>
+
+      <!-- Expandable In-Page Google Form Preview -->
+      <div id="embedded-gform-wrap" class="hidden rounded-2xl overflow-hidden border border-pink-200 bg-white">
+        <div class="px-3.5 py-2 bg-raspberry-soft flex items-center justify-between">
+          <span class="text-xs font-extrabold text-raspberry-dark">Google Form Order Log</span>
+          <button type="button" onclick="toggleEmbeddedForm(false)" class="text-xs font-bold text-cocoa-espresso">Hide ▲</button>
+        </div>
+        <iframe
+          id="embedded-gform-iframe"
+          title="FourMelt Google Form"
+          class="w-full h-80 border-0"
+          loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- Dual Checkout Footer -->
+    <div class="px-5 sm:px-7 pt-3 border-t border-cocoa-espresso/10 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-cocoa-espresso/70 block">Subtotal</span>
+          <span id="sheet-fee-note" class="text-[11px] font-semibold text-raspberry-dark">Pickup: Free</span>
+        </div>
+        <span id="sheet-grand-total" class="text-2xl font-black text-cocoa-espresso tabular-price">RM 0.00</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <!-- Primary CTA: WhatsApp Nely -->
+        <button
+          type="button"
+          onclick="checkoutWhatsApp()"
+          class="tactile-btn py-3.5 px-4 rounded-full bg-gradient-to-r from-[#25D366] to-[#1BA84E] text-white font-extrabold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-1.5">
+          <span>💬 Order via WhatsApp (Nely)</span>
+        </button>
+
+        <!-- Secondary CTA: Log Order to Google Form / Sheets -->
+        <button
+          type="button"
+          onclick="checkoutGoogleForm()"
+          class="tactile-btn py-3.5 px-4 rounded-full bg-cocoa-espresso text-blush-cream font-extrabold text-xs sm:text-sm shadow-md hover:bg-cocoa-rich flex items-center justify-center gap-1.5">
+          <span>📊 Log Order to Google Form</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Floating Spring Toast Notification -->
+  <div
+    id="fluid-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed top-20 left-1/2 -translate-x-1/2 z-[90] pointer-events-none opacity-0 transition-all duration-300 -translate-y-3">
+    <div class="px-5 py-3 rounded-full bg-cocoa-espresso text-blush-cream text-xs sm:text-sm font-bold shadow-2xl flex items-center gap-2 border border-white/15 max-w-[92vw]">
+      <span id="toast-icon">✨</span>
+      <span id="toast-text" class="truncate">Updated order bag!</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. ORDER STATE & CONSTANTS
+     * ============================================================================
+     */
+    const WHATSAPP_NUMBER = '60105951609'; // Nely
+    const GOOGLE_FORM_VIEW_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdhCQqPUodBhiaw6Zc9DKQNP3UbvRBKzNjcewH5QetYpgX_7A/viewform';
+    const GOOGLE_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdhCQqPUodBhiaw6Zc9DKQNP3UbvRBKzNjcewH5QetYpgX_7A/formResponse';
+
+    const PRICES = {
+      chocolate: 5,
+      'milk-chocolate': 6
+    };
+
+    const state = {
+      qty: {
+        chocolate: 0,
+        'milk-chocolate': 0
+      },
+      fulfilment: 'pickup', // 'pickup' | 'delivery'
+      pickupSpot: 'UPTM Campus', // 'UPTM Campus' | 'Taman Shamelin Perkasa'
+      sheetOpen: false
+    };
+
+    /**
+     * ============================================================================
+     * 2. QUANTITY & UI SYNCHRONIZATION
+     * ============================================================================
+     */
+    function getTotals() {
+      const chocoQty = state.qty.chocolate;
+      const milkQty = state.qty['milk-chocolate'];
+      const totalCount = chocoQty + milkQty;
+      const subtotal = (chocoQty * PRICES.chocolate) + (milkQty * PRICES['milk-chocolate']);
+      return { chocoQty, milkQty, totalCount, subtotal };
+    }
+
+    function updateQty(itemKey, delta) {
+      const next = Math.max(0, (state.qty[itemKey] || 0) + delta);
+      if (next === state.qty[itemKey]) return;
+      state.qty[itemKey] = next;
+      syncAllUI();
+
+      if (delta > 0) {
+        const label = itemKey === 'chocolate' ? 'Chocolate (RM 5)' : 'Milk Chocolate (RM 6)';
+        showToast(`Added ${label} to bag`, '🍫');
+      }
+    }
+
+    function syncAllUI() {
+      const { chocoQty, milkQty, totalCount, subtotal } = getTotals();
+
+      // Card counters
+      document.getElementById('qty-chocolate').textContent = chocoQty;
+      document.getElementById('qty-milk-chocolate').textContent = milkQty;
+
+      // Sheet counters
+      document.getElementById('sheet-qty-chocolate').textContent = chocoQty;
+      document.getElementById('sheet-qty-milk-chocolate').textContent = milkQty;
+
+      // Totals
+      const formattedTotal = `RM ${subtotal.toFixed(2)}`;
+      document.getElementById('floating-bag-count').textContent = totalCount;
+      document.getElementById('floating-bag-total').textContent = formattedTotal;
+      document.getElementById('sheet-grand-total').textContent = formattedTotal;
+
+      // Floating bottom pill visibility
+      const bar = document.getElementById('floating-bag-bar');
+      if (totalCount > 0 && !state.sheetOpen) {
+        bar.classList.add('visible');
+      } else {
+        bar.classList.remove('visible');
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 3. FULFILMENT SEGMENTED CONTROL & PICKUP CHIPS
+     * ============================================================================
+     */
+    function setFulfilment(mode) {
+      state.fulfilment = mode;
+      const segPickup = document.getElementById('seg-pickup');
+      const segDelivery = document.getElementById('seg-delivery');
+      const pickupBox = document.getElementById('pickup-options-box');
+      const deliveryBox = document.getElementById('delivery-options-box');
+      const feeNote = document.getElementById('sheet-fee-note');
+
+      if (mode === 'pickup') {
+        segPickup.classList.add('bg-white', 'text-cocoa-espresso', 'shadow-sm');
+        segPickup.classList.remove('text-cocoa-espresso/75');
+        segDelivery.classList.remove('bg-white', 'text-cocoa-espresso', 'shadow-sm');
+        segDelivery.classList.add('text-cocoa-espresso/75');
+
+        pickupBox.classList.remove('hidden');
+        deliveryBox.classList.add('hidden');
+        feeNote.textContent = `Pickup: ${state.pickupSpot} (Free)`;
+      } else {
+        segDelivery.classList.add('bg-white', 'text-cocoa-espresso', 'shadow-sm');
+        segDelivery.classList.remove('text-cocoa-espresso/75');
+        segPickup.classList.remove('bg-white', 'text-cocoa-espresso', 'shadow-sm');
+        segPickup.classList.add('text-cocoa-espresso/75');
+
+        pickupBox.classList.add('hidden');
+        deliveryBox.classList.remove('hidden');
+        feeNote.textContent = 'Delivery / COD: Fee charged by location';
+      }
+    }
+
+    function setPickupSpot(spot) {
+      state.pickupSpot = spot;
+      const chipUptm = document.getElementById('chip-uptm');
+      const chipShamelin = document.getElementById('chip-shamelin');
+
+      if (spot === 'UPTM Campus') {
+        chipUptm.classList.add('border-raspberry', 'bg-raspberry-soft/75');
+        chipUptm.classList.remove('border-transparent', 'bg-white/85');
+        chipShamelin.classList.remove('border-raspberry', 'bg-raspberry-soft/75');
+        chipShamelin.classList.add('border-transparent', 'bg-white/85');
+      } else {
+        chipShamelin.classList.add('border-raspberry', 'bg-raspberry-soft/75');
+        chipShamelin.classList.remove('border-transparent', 'bg-white/85');
+        chipUptm.classList.remove('border-raspberry', 'bg-raspberry-soft/75');
+        chipUptm.classList.add('border-transparent', 'bg-white/85');
+      }
+
+      if (state.fulfilment === 'pickup') {
+        document.getElementById('sheet-fee-note').textContent = `Pickup: ${spot} (Free)`;
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 4. VALIDATION, FORMATTED RECEIPT, WHATSAPP & GOOGLE FORM / SHEETS
+     * ============================================================================
+     */
+    function validateOrderForm() {
+      const { totalCount } = getTotals();
+      if (totalCount === 0) {
+        showToast('Please add at least 1 Choco Jar first!', '🍫');
+        return false;
+      }
+
+      const nameEl = document.getElementById('input-name');
+      const phoneEl = document.getElementById('input-phone');
+      const addrEl = document.getElementById('input-address');
+
+      if (!nameEl.value.trim()) {
+        nameEl.focus();
+        showToast('Please enter your name!', '✍️');
+        return false;
+      }
+
+      if (!phoneEl.value.trim()) {
+        phoneEl.focus();
+        showToast('Please enter your phone / WhatsApp number!', '📱');
+        return false;
+      }
+
+      if (state.fulfilment === 'delivery' && !addrEl.value.trim()) {
+        addrEl.focus();
+        showToast('Please enter your delivery location / address!', '📍');
+        return false;
+      }
+
+      return true;
+    }
+
+    function buildOrderSummaryText() {
+      const { chocoQty, milkQty, subtotal } = getTotals();
+      const name = document.getElementById('input-name').value.trim();
+      const phone = document.getElementById('input-phone').value.trim();
+      const address = document.getElementById('input-address').value.trim();
+      const notes = document.getElementById('input-notes').value.trim();
+
+      const itemLines = [];
+      if (chocoQty > 0) {
+        itemLines.push(`• Chocolate (Callebaut 811) x${chocoQty} — RM ${(chocoQty * PRICES.chocolate).toFixed(2)}`);
+      }
+      if (milkQty > 0) {
+        itemLines.push(`• Milk Chocolate (Callebaut 823) x${milkQty} — RM ${(milkQty * PRICES['milk-chocolate']).toFixed(2)}`);
+      }
+
+      const fulfilmentLine = state.fulfilment === 'pickup'
+        ? `Pickup: ${state.pickupSpot} (Free)`
+        : `Delivery / COD — fee by location (${address})`;
+
+      const lines = [
+        '🍫 *NEW FOURMELT ORDER (@four.melt)* 🎀',
+        '_"made by four, melted for you"_',
+        '',
+        `👤 *Name:* ${name}`,
+        `📱 *Phone:* ${phone}`,
+        '',
+        '🛍️ *Order Items:*',
+        ...itemLines,
+        '',
+        `💰 *Subtotal:* RM ${subtotal.toFixed(2)}`,
+        `🚚 *Fulfilment:* ${fulfilmentLine}`
+      ];
+
+      if (notes) {
+        lines.push(`📝 *Notes:* ${notes}`);
+      }
+
+      return lines.join('\n');
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        // Ignore if blocked
+      }
+      document.body.removeChild(ta);
+    }
+
+    function checkoutWhatsApp() {
+      if (!validateOrderForm()) return;
+      const summary = buildOrderSummaryText();
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summary)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function toggleEmbeddedForm(show) {
+      const wrap = document.getElementById('embedded-gform-wrap');
+      const iframe = document.getElementById('embedded-gform-iframe');
+      if (show) {
+        if (!iframe.src) {
+          iframe.src = `${GOOGLE_FORM_VIEW_URL}?embedded=true`;
+        }
+        wrap.classList.remove('hidden');
+      } else {
+        wrap.classList.add('hidden');
+      }
+    }
+
+    async function checkoutGoogleForm() {
+      if (!validateOrderForm()) return;
+
+      const summary = buildOrderSummaryText();
+      copyTextFallback(summary);
+
+      const { chocoQty, milkQty, subtotal } = getTotals();
+      const name = document.getElementById('input-name').value.trim();
+      const phone = document.getElementById('input-phone').value.trim();
+      const address = document.getElementById('input-address').value.trim();
+      const notes = document.getElementById('input-notes').value.trim();
+      const itemsCompact = [
+        chocoQty > 0 ? `Chocolate x${chocoQty}` : '',
+        milkQty > 0 ? `Milk Chocolate x${milkQty}` : ''
+      ].filter(Boolean).join(', ') + ` (RM ${subtotal.toFixed(2)})`;
+      const fulfilmentCompact = state.fulfilment === 'pickup'
+        ? `Pickup: ${state.pickupSpot}`
+        : `Delivery/COD: ${address}`;
+
+      // Check optional saved seller sync settings (Apps Script Web App or Form entry.XXXX IDs)
+      const cfg = loadSheetConfig();
+      if (cfg.scriptUrl) {
+        try {
+          fetch(cfg.scriptUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              timestamp: new Date().toISOString(),
+              name,
+              phone,
+              items: itemsCompact,
+              subtotal: subtotal.toFixed(2),
+              fulfilment: fulfilmentCompact,
+              notes
+            })
+          });
+        } catch (e) {
+          // Fallback to Google Form open below
+        }
+      }
+
+      if (cfg.entryName || cfg.entryPhone || cfg.entryItems || cfg.entryFulfilment) {
+        const formData = new URLSearchParams();
+        if (cfg.entryName) formData.append(cfg.entryName, name);
+        if (cfg.entryPhone) formData.append(cfg.entryPhone, phone);
+        if (cfg.entryItems) formData.append(cfg.entryItems, itemsCompact);
+        if (cfg.entryFulfilment) formData.append(cfg.entryFulfilment, `${fulfilmentCompact}${notes ? ' | Note: ' + notes : ''}`);
+
+        try {
+          fetch(GOOGLE_FORM_RESPONSE_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: formData
+          });
+          showToast('Logged directly to Google Sheets & copied receipt!', '📊');
+          return;
+        } catch (e) {
+          // Continue to open form
+        }
+      }
+
+      showToast('Order summary copied! Paste or submit in Google Form', '📋');
+      toggleEmbeddedForm(true);
+      window.open(GOOGLE_FORM_VIEW_URL, '_blank', 'noopener,noreferrer');
+    }
+
+    /**
+     * ============================================================================
+     * 5. SELLER GOOGLE SHEETS CONFIG PERSISTENCE
+     * ============================================================================
+     */
+    function loadSheetConfig() {
+      try {
+        return JSON.parse(localStorage.getItem('fourmelt_sheet_cfg') || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveSheetConfig() {
+      const cfg = {
+        scriptUrl: document.getElementById('cfg-script-url').value.trim(),
+        entryName: document.getElementById('cfg-entry-name').value.trim(),
+        entryPhone: document.getElementById('cfg-entry-phone').value.trim(),
+        entryItems: document.getElementById('cfg-entry-items').value.trim(),
+        entryFulfilment: document.getElementById('cfg-entry-fulfilment').value.trim()
+      };
+      try {
+        localStorage.setItem('fourmelt_sheet_cfg', JSON.stringify(cfg));
+        showToast('Google Sheets sync settings saved!', '✅');
+      } catch (e) {
+        showToast('Could not save settings locally', '⚠️');
+      }
+    }
+
+    function hydrateSheetConfigInputs() {
+      const cfg = loadSheetConfig();
+      if (cfg.scriptUrl) document.getElementById('cfg-script-url').value = cfg.scriptUrl;
+      if (cfg.entryName) document.getElementById('cfg-entry-name').value = cfg.entryName;
+      if (cfg.entryPhone) document.getElementById('cfg-entry-phone').value = cfg.entryPhone;
+      if (cfg.entryItems) document.getElementById('cfg-entry-items').value = cfg.entryItems;
+      if (cfg.entryFulfilment) document.getElementById('cfg-entry-fulfilment').value = cfg.entryFulfilment;
+    }
+
+    /**
+     * ============================================================================
+     * 6. APPLE FLUID SPRING PHYSICS (DRAGGABLE HERO + GESTURE ORDER SHEET)
+     * ============================================================================
+     */
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    class Spring1D {
+      constructor(value = 0, stiffness = 240, damping = 20) {
+        this.value = value;
+        this.target = value;
+        this.velocity = 0;
+        this.stiffness = stiffness;
+        this.damping = damping;
+      }
+      step(dt) {
+        const force = -this.stiffness * (this.value - this.target);
+        const damp = -this.damping * this.velocity;
+        this.velocity += (force + damp) * dt;
+        this.value += this.velocity * dt;
+      }
+    }
+
+    function initDraggableHeroActors() {
+      if (prefersReducedMotion) return;
+
+      const stage = document.getElementById('hero-physics-stage');
+      const actors = document.querySelectorAll('[data-spring-actor]');
+      const controllers = [];
+
+      actors.forEach(el => {
+        const computed = getComputedStyle(el);
+        const baseX = parseFloat(computed.getPropertyValue('--base-x')) || 0;
+        const baseY = parseFloat(computed.getPropertyValue('--base-y')) || 0;
+        const baseRot = parseFloat(computed.getPropertyValue('--base-rot')) || 0;
+
+        const sx = new Spring1D(baseX, 230, 19);
+        const sy = new Spring1D(baseY, 230, 19);
+        const srot = new Spring1D(baseRot, 210, 18);
+        const sscale = new Spring1D(1, 320, 22);
+
+        let isDragging = false;
+        let grabOffsetX = 0;
+        let grabOffsetY = 0;
+        let trail = [];
+
+        el.addEventListener('pointerdown', e => {
+          e.preventDefault();
+          el.setPointerCapture(e.pointerId);
+          isDragging = true;
+
+          const rect = stage.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+
+          grabOffsetX = (e.clientX - cx) - sx.value;
+          grabOffsetY = (e.clientY - cy) - sy.value;
+          sx.velocity = 0;
+          sy.velocity = 0;
+          sscale.target = 1.08;
+          trail = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
+        });
+
+        el.addEventListener('pointermove', e => {
+          if (!isDragging) return;
+          const rect = stage.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+
+          const nx = (e.clientX - cx) - grabOffsetX;
+          const ny = (e.clientY - cy) - grabOffsetY;
+
+          sx.value = nx;
+          sx.target = nx;
+          sy.value = ny;
+          sy.target = ny;
+          srot.target = baseRot + Math.max(-24, Math.min(24, (nx - baseX) * 0.08));
+
+          trail.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+          if (trail.length > 5) trail.shift();
+        });
+
+        const endDrag = () => {
+          if (!isDragging) return;
+          isDragging = false;
+          let vx = 0;
+          let vy = 0;
+          if (trail.length >= 2) {
+            const first = trail[0];
+            const last = trail[trail.length - 1];
+            const dt = (last.t - first.t) / 1000;
+            if (dt > 0.004) {
+              vx = Math.max(-1800, Math.min(1800, (last.x - first.x) / dt));
+              vy = Math.max(-1800, Math.min(1800, (last.y - first.y) / dt));
+            }
+          }
+          sx.velocity = vx;
+          sy.velocity = vy;
+          sx.target = baseX;
+          sy.target = baseY;
+          srot.target = baseRot;
+          sscale.target = 1;
+        };
+
+        el.addEventListener('pointerup', endDrag);
+        el.addEventListener('pointercancel', endDrag);
+
+        controllers.push({
+          update(dt) {
+            if (!isDragging) {
+              sx.step(dt);
+              sy.step(dt);
+            }
+            srot.step(dt);
+            sscale.step(dt);
+            el.style.transform = `translate3d(${sx.value.toFixed(2)}px, ${sy.value.toFixed(2)}px, 0) rotate(${srot.value.toFixed(2)}deg) scale(${sscale.value.toFixed(3)})`;
+          }
+        });
+      });
+
+      let lastTime = performance.now();
+      function loop(now) {
+        const dt = Math.min(0.032, (now - lastTime) / 1000);
+        lastTime = now;
+        for (let i = 0; i < controllers.length; i++) {
+          controllers[i].update(dt);
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    // Gesture-Driven Bottom Order Sheet
+    const orderSheet = document.getElementById('order-sheet');
+    const sheetBackdrop = document.getElementById('sheet-backdrop');
+    const sheetDragHandle = document.getElementById('sheet-drag-handle');
+
+    function rubberBand(overshoot, dimension = 420) {
+      const c = 0.55;
+      return (overshoot * dimension * c) / (dimension + c * Math.abs(overshoot));
+    }
+
+    function projectVelocity(currentPos, velocityPxPerSec, decelerationRate = 0.998) {
+      return currentPos + (velocityPxPerSec / 1000) * decelerationRate / (1 - decelerationRate);
+    }
+
+    const sheetSpring = {
+      currentY: window.innerHeight,
+      targetY: window.innerHeight,
+      velocityY: 0,
+      isDragging: false,
+      animating: false
+    };
+
+    function animateOrderSheet() {
+      if (!sheetSpring.animating) return;
+
+      if (!sheetSpring.isDragging) {
+        const dt = 1 / 60;
+        const stiffness = 295;
+        const damping = 28;
+        const force = -stiffness * (sheetSpring.currentY - sheetSpring.targetY);
+        const damp = -damping * sheetSpring.velocityY;
+        sheetSpring.velocityY += (force + damp) * dt;
+        sheetSpring.currentY += sheetSpring.velocityY * dt;
+
+        if (Math.abs(sheetSpring.currentY - sheetSpring.targetY) < 0.4 && Math.abs(sheetSpring.velocityY) < 1) {
+          sheetSpring.currentY = sheetSpring.targetY;
+          sheetSpring.velocityY = 0;
+          sheetSpring.animating = false;
+
+          if (sheetSpring.targetY > 100) {
+            orderSheet.style.transform = 'translate3d(0, 105%, 0)';
+            state.sheetOpen = false;
+            document.body.classList.remove('sheet-open');
+            sheetBackdrop.classList.remove('active');
+            syncAllUI();
+            return;
+          }
+        }
+      }
+
+      orderSheet.style.transform = `translate3d(0, ${sheetSpring.currentY.toFixed(2)}px, 0)`;
+      if (sheetSpring.animating) {
+        requestAnimationFrame(animateOrderSheet);
+      }
+    }
+
+    function openOrderSheet() {
+      state.sheetOpen = true;
+      document.body.classList.add('sheet-open');
+      sheetBackdrop.classList.add('active');
+      syncAllUI();
+
+      if (prefersReducedMotion) {
+        orderSheet.style.transform = 'translate3d(0, 0px, 0)';
+        return;
+      }
+
+      sheetSpring.currentY = orderSheet.offsetHeight || 580;
+      sheetSpring.targetY = 0;
+      sheetSpring.velocityY = 0;
+      sheetSpring.isDragging = false;
+      sheetSpring.animating = true;
+      requestAnimationFrame(animateOrderSheet);
+    }
+
+    function closeOrderSheet(releaseVy = 0) {
+      if (!state.sheetOpen) return;
+
+      if (prefersReducedMotion) {
+        orderSheet.style.transform = 'translate3d(0, 105%, 0)';
+        state.sheetOpen = false;
+        document.body.classList.remove('sheet-open');
+        sheetBackdrop.classList.remove('active');
+        syncAllUI();
+        return;
+      }
+
+      sheetSpring.targetY = (orderSheet.offsetHeight || 600) + 40;
+      sheetSpring.velocityY = Math.max(0, releaseVy);
+      sheetSpring.isDragging = false;
+      sheetSpring.animating = true;
+      requestAnimationFrame(animateOrderSheet);
+    }
+
+    sheetBackdrop.addEventListener('click', () => closeOrderSheet());
+
+    let dragStartY = 0;
+    let dragStartSheetY = 0;
+    let dragTrail = [];
+
+    sheetDragHandle.addEventListener('pointerdown', e => {
+      if (!state.sheetOpen || prefersReducedMotion) return;
+      e.preventDefault();
+      sheetDragHandle.setPointerCapture(e.pointerId);
+      sheetSpring.isDragging = true;
+      sheetSpring.animating = true;
+      dragStartY = e.clientY;
+      dragStartSheetY = sheetSpring.currentY;
+      dragTrail = [{ y: e.clientY, t: performance.now() }];
+      requestAnimationFrame(animateOrderSheet);
+    });
+
+    sheetDragHandle.addEventListener('pointermove', e => {
+      if (!sheetSpring.isDragging) return;
+      const rawY = dragStartSheetY + (e.clientY - dragStartY);
+      sheetSpring.currentY = rawY < 0 ? rubberBand(rawY, 380) : rawY;
+      dragTrail.push({ y: e.clientY, t: performance.now() });
+      if (dragTrail.length > 5) dragTrail.shift();
+    });
+
+    function releaseSheetHandle() {
+      if (!sheetSpring.isDragging) return;
+      sheetSpring.isDragging = false;
+
+      let vy = 0;
+      if (dragTrail.length >= 2) {
+        const first = dragTrail[0];
+        const last = dragTrail[dragTrail.length - 1];
+        const dt = (last.t - first.t) / 1000;
+        if (dt > 0.004) vy = (last.y - first.y) / dt;
+      }
+
+      const projected = projectVelocity(sheetSpring.currentY, vy);
+      const height = orderSheet.offsetHeight || 540;
+
+      if (projected > height * 0.34 || sheetSpring.currentY > height * 0.45) {
+        closeOrderSheet(vy);
+      } else {
+        sheetSpring.targetY = 0;
+        sheetSpring.velocityY = vy;
+      }
+    }
+
+    sheetDragHandle.addEventListener('pointerup', releaseSheetHandle);
+    sheetDragHandle.addEventListener('pointercancel', releaseSheetHandle);
+
+    /**
+     * ============================================================================
+     * 7. FLOATING TOAST NOTIFICATION
+     * ============================================================================
+     */
+    let toastTimeout = null;
+    function showToast(message, icon = '✨') {
+      const toast = document.getElementById('fluid-toast');
+      document.getElementById('toast-text').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+
+      toast.classList.remove('opacity-0', '-translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-3');
+      }, 2800);
+    }
+
+    // Boot Storefront
+    window.addEventListener('DOMContentLoaded', () => {
+      hydrateSheetConfigInputs();
+      syncAllUI();
+      initDraggableHeroActors();
+    });
+  </script>
+</body>
+</html>
