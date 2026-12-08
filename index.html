@@ -1562,6 +1562,12 @@
 
 			silentSheetLog();
 			window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+			// Close the sheet and empty the cart so the bar collapses
+			closeOrderSheet();
+			state.qty.chocolate = 0;
+			state.qty['milky-chocolate'] = 0;
+			syncAllUI();
 			}
 
 			/**
@@ -1727,7 +1733,27 @@
 			}
 
 			function closeReceiptModal() {
-			document.getElementById('order-receipt-modal').classList.add('hidden');
+			// 1. Hide the modal
+			const modal = document.getElementById('order-receipt-modal') || document.getElementById('receipt-modal');
+			if (modal) {
+			modal.classList.add('hidden');
+			modal.classList.remove('flex');
+			}
+
+			// 2. Empty the cart quantities
+			state.qty.chocolate = 0;
+			state.qty['milky-chocolate'] = 0;
+
+			// 3. Clear any uploaded receipt previews (if QR payment was used)
+			state.receiptBase64 = '';
+			state.receiptName = '';
+			const preview = document.getElementById('receipt-preview');
+			const fileLabel = document.getElementById('receipt-file-label');
+			if (preview) preview.classList.add('hidden');
+			if (fileLabel) fileLabel.classList.add('hidden');
+
+			// 4. Update the UI (This instantly collapses the floating bar!)
+			syncAllUI();
 			}
 
 			function sendReceiptWhatsApp() {
