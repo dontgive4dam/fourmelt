@@ -1582,25 +1582,6 @@
 			};
 			}
 
-			function saveSheetConfig() {
-			const cfg = {
-			scriptUrl: document.getElementById('cfg-script-url').value.trim(),
-			};
-			try {
-			localStorage.setItem('fourmelt_sheet_cfg', JSON.stringify(cfg));
-			showToast('Google Sheets Web App link saved!', '✅');
-			} catch (e) {
-			showToast('Could not save settings locally', '⚠️');
-			}
-			}
-
-			function hydrateSheetConfigInputs() {
-			const cfg = loadSheetConfig();
-			if (cfg.scriptUrl && document.getElementById('cfg-script-url')) {
-			document.getElementById('cfg-script-url').value = cfg.scriptUrl;
-			}
-			}
-
 			function silentSheetLog() {
 			const cfg = loadSheetConfig();
 			if (!cfg.scriptUrl) return false;
@@ -2073,7 +2054,6 @@
 
     // Boot Storefront
     window.addEventListener('DOMContentLoaded', () => {
-      hydrateSheetConfigInputs();
       syncAllUI();
       // ADDED THIS: Actually trigger the fetch script to detect if promo limit is reached
       checkPromoStatus(); 
