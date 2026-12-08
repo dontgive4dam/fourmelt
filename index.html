@@ -1576,14 +1576,10 @@
 			* ============================================================================
 			*/
 			function loadSheetConfig() {
-			const defaults = {
-			scriptUrl: 'https://script.google.com/macros/s/AKfycbz-wOS4O2MfHUlE2o08iR8zShp2Ar0ICDNwHzPnw3ZzcbAti27U7ixdYrTvrhdS9Dcr/exec',
+			return {
+			// This forces your live Web App URL to load automatically for all customers on any device
+			scriptUrl: 'https://script.google.com/macros/s/AKfycbz-wOS4O2MfHUlE2o08iR8zShp2Ar0ICDNwHzPnw3ZzcbAti27U7ixdYrTvrhdS9Dcr/exec'
 			};
-			try {
-			return { ...defaults, ...JSON.parse(localStorage.getItem('fourmelt_sheet_cfg') || '{}') };
-			} catch (e) {
-			return defaults;
-			}
 			}
 
 			function saveSheetConfig() {
