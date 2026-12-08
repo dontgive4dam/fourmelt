@@ -325,13 +325,13 @@
       <nav class="glass-nav max-w-4xl mx-auto rounded-full px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2">
         <!-- Brand Lockup -->
         <a href="#top" class="flex items-center gap-2.5 pl-0.5 tactile-btn">
-       <div class="w-9 h-9 rounded-full overflow-hidden shadow-sm shrink-0 border border-[#BA3554]/25 bg-[#FDE4EC]">
-          <img
-            src="./fourmelt-logo.jpg"
-            alt="FourMelt Logo"
-            class="w-full h-full object-cover scale-[1.16]"
-          />
-        </div>
+          <div class="w-9 h-9 rounded-full overflow-hidden shadow-sm shrink-0 border border-[#BA3554]/25 bg-[#FDE4EC]">
+            <img
+              src="./fourmelt-logo.jpg"
+              alt="FourMelt Logo"
+              class="w-full h-full object-cover scale-[1.16]"
+            />
+          </div>
           <div class="flex flex-col">
             <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-cocoa-espresso leading-none">FourMelt</span>
             <span class="text-[10px] font-bold text-raspberry-dark tracking-wide">@four.melt</span>
@@ -578,7 +578,7 @@
               @four.melt
             </span>
             <span class="px-3.5 py-1.5 rounded-full bg-blush-cream/90 text-raspberry-dark text-xs font-extrabold shadow-sm">
-              📍 Pickup: UPTM &amp; Tmn Shamelin • 🛵 Delivery / COD
+              📍 Pickup: UPTM &amp; Tmn Shamelin • 🛵 Delivery / COD • 📦 Postage
             </span>
           </div>
         </div>
@@ -586,22 +586,33 @@
 
       <!-- 2. ORDER MENU SECTION (STRICTLY 2 VARIATIONS, NO TOPPINGS) -->
       <section id="order-menu" class="max-w-4xl mx-auto px-4 sm:px-6 pb-8">
+        
         <div class="text-center mb-6">
           <span class="inline-block px-3.5 py-1 rounded-full bg-blush-cream/90 text-raspberry-dark text-[11px] font-extrabold uppercase tracking-wider shadow-sm mb-2">
-            Pure Melted Perfection • Zero Toppings
+            🎉 First 50 Customers Special Promo
           </span>
           <h2 class="heading-display text-3xl sm:text-5xl font-black text-blush-cream drop-shadow">
             Choose Your Choco Jar
           </h2>
-          <p class="text-blush-cream/90 text-xs sm:text-sm max-w-md mx-auto mt-1.5">
-            Tap <strong>+</strong> to add jars to your order bag, then checkout via WhatsApp or Google Form.
-          </p>
+
+          <!-- Promo & Freebies Banner -->
+          <div class="mt-3 max-w-xl mx-auto rounded-2xl bg-blush-cream/95 text-cocoa-espresso px-4 py-3 shadow-md border border-white">
+            <div class="text-xs sm:text-sm font-extrabold text-raspberry-dark">
+              ✨ Promo: Chocolate RM 3.50 • Milky Chocolate RM 4.00
+            </div>
+            <div class="text-[11px] sm:text-xs font-bold text-cocoa-espresso/85 mt-1">
+              🎁 FREE Cute Spoon &amp; FREE Wet Tissues with every order!
+            </div>
+            <div class="text-[11px] text-cocoa-espresso/60 mt-1">
+              Regular Price: Choco RM 5 • Milky Choco RM 6 • Combo RM 9.90
+            </div>
+          </div>
         </div>
 
         <!-- 2 Variations Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-          <!-- VARIATION 1: CHOCOLATE (RM 5) -->
+          <!-- VARIATION 1: CHOCOLATE (RM 3.50) -->
           <article class="frosted-card p-5 sm:p-6 flex flex-col justify-between gap-5 relative overflow-hidden">
             <div>
               <div class="flex items-start justify-between gap-3">
@@ -641,7 +652,7 @@
                       Chocolate
                     </h3>
                     <div class="text-2xl font-black text-raspberry-dark tabular-price mt-0.5">
-                      RM 5<span class="text-xs font-bold text-cocoa-espresso/60"> / 8oz cup</span>
+                      <span class="line-through text-sm font-bold text-cocoa-espresso/40 mr-1">RM 5</span>RM 3.50<span class="text-xs font-bold text-cocoa-espresso/60"> / cup</span>
                     </div>
                   </div>
                 </div>
@@ -678,7 +689,7 @@
             </div>
           </article>
 
-          <!-- VARIATION 2: MILK CHOCOLATE (RM 6) -->
+          <!-- VARIATION 2: MILKY CHOCOLATE (RM 4.00) -->
           <article class="frosted-card p-5 sm:p-6 flex flex-col justify-between gap-5 relative overflow-hidden">
             <div>
               <div class="flex items-start justify-between gap-3">
@@ -717,10 +728,10 @@
                       🎀 Callebaut 823 • Creamy Milk
                     </span>
                     <h3 class="font-display font-black text-2xl text-cocoa-espresso mt-1">
-                      Milk Chocolate
+                      Milky Chocolate
                     </h3>
                     <div class="text-2xl font-black text-raspberry-dark tabular-price mt-0.5">
-                      RM 6<span class="text-xs font-bold text-cocoa-espresso/60"> / 8oz cup</span>
+                      <span class="line-through text-sm font-bold text-cocoa-espresso/40 mr-1">RM 6</span>RM 4.00<span class="text-xs font-bold text-cocoa-espresso/60"> / cup</span>
                     </div>
                   </div>
                 </div>
@@ -738,18 +749,18 @@
               <div class="flex items-center gap-2 bg-white rounded-full p-1.5 shadow-sm border border-pink-100">
                 <button
                   type="button"
-                  onclick="updateQty('milk-chocolate', -1)"
-                  aria-label="Decrease Milk Chocolate quantity"
+                  onclick="updateQty('milky-chocolate', -1)"
+                  aria-label="Decrease Milky Chocolate quantity"
                   class="tactile-btn w-9 h-9 rounded-full bg-pink-50 hover:bg-pink-100 text-cocoa-espresso font-black text-base flex items-center justify-center">
                   −
                 </button>
-                <span id="qty-milk-chocolate" class="w-8 text-center text-base font-black text-cocoa-espresso tabular-price">
+                <span id="qty-milky-chocolate" class="w-8 text-center text-base font-black text-cocoa-espresso tabular-price">
                   0
                 </span>
                 <button
                   type="button"
-                  onclick="updateQty('milk-chocolate', 1)"
-                  aria-label="Increase Milk Chocolate quantity"
+                  onclick="updateQty('milky-chocolate', 1)"
+                  aria-label="Increase Milky Chocolate quantity"
                   class="tactile-btn w-9 h-9 rounded-full bg-gradient-to-r from-[#E66885] to-[#BA3554] text-white font-black text-base flex items-center justify-center shadow-sm">
                   +
                 </button>
@@ -771,7 +782,7 @@
               </h3>
             </div>
             <span class="px-3 py-1 rounded-full bg-pink-100/90 text-raspberry-dark text-[11px] font-extrabold">
-              ✨ No Toppings • 100% Pure Crunch &amp; Melt
+              🥄 Free Cute Spoon &amp; Wet Tissues Included
             </span>
           </div>
 
@@ -786,7 +797,7 @@
                   Callebaut 811 &amp; 823 Sauce
                 </h4>
                 <p class="text-[11px] text-cocoa-espresso/75 mt-1 leading-relaxed">
-                  Real Belgian couverture chocolate base—<strong>811 (54.5% Dark)</strong> for Chocolate &amp; <strong>823 (Creamy Milk)</strong> for Milk Chocolate.
+                  Real Belgian couverture chocolate base—<strong>811 (54.5% Dark)</strong> for Chocolate &amp; <strong>823 (Creamy Milk)</strong> for Milky Chocolate.
                 </p>
               </div>
             </div>
@@ -927,7 +938,9 @@
         <div class="p-3.5 rounded-2xl bg-white/90 border border-pink-100 shadow-sm flex items-center justify-between gap-3">
           <div>
             <div class="font-extrabold text-sm text-cocoa-espresso">Chocolate (Callebaut 811)</div>
-            <div class="text-xs font-bold text-raspberry-dark tabular-price">RM 5.00 / cup</div>
+            <div class="text-xs font-bold text-raspberry-dark tabular-price">
+              <span class="line-through text-cocoa-espresso/40 mr-1">RM 5.00</span>RM 3.50 / cup (Promo)
+            </div>
           </div>
           <div class="flex items-center gap-2 bg-pink-50 rounded-full p-1">
             <button type="button" onclick="updateQty('chocolate', -1)" class="tactile-btn w-8 h-8 rounded-full bg-white text-cocoa-espresso font-black text-sm shadow-sm">−</button>
@@ -936,16 +949,18 @@
           </div>
         </div>
 
-        <!-- Milk Chocolate Row -->
+        <!-- Milky Chocolate Row -->
         <div class="p-3.5 rounded-2xl bg-white/90 border border-pink-100 shadow-sm flex items-center justify-between gap-3">
           <div>
-            <div class="font-extrabold text-sm text-cocoa-espresso">Milk Chocolate (Callebaut 823)</div>
-            <div class="text-xs font-bold text-raspberry-dark tabular-price">RM 6.00 / cup</div>
+            <div class="font-extrabold text-sm text-cocoa-espresso">Milky Chocolate (Callebaut 823)</div>
+            <div class="text-xs font-bold text-raspberry-dark tabular-price">
+              <span class="line-through text-cocoa-espresso/40 mr-1">RM 6.00</span>RM 4.00 / cup (Promo)
+            </div>
           </div>
           <div class="flex items-center gap-2 bg-pink-50 rounded-full p-1">
-            <button type="button" onclick="updateQty('milk-chocolate', -1)" class="tactile-btn w-8 h-8 rounded-full bg-white text-cocoa-espresso font-black text-sm shadow-sm">−</button>
-            <span id="sheet-qty-milk-chocolate" class="w-7 text-center text-sm font-black text-cocoa-espresso tabular-price">0</span>
-            <button type="button" onclick="updateQty('milk-chocolate', 1)" class="tactile-btn w-8 h-8 rounded-full bg-raspberry text-white font-black text-sm shadow-sm">+</button>
+            <button type="button" onclick="updateQty('milky-chocolate', -1)" class="tactile-btn w-8 h-8 rounded-full bg-white text-cocoa-espresso font-black text-sm shadow-sm">−</button>
+            <span id="sheet-qty-milky-chocolate" class="w-7 text-center text-sm font-black text-cocoa-espresso tabular-price">0</span>
+            <button type="button" onclick="updateQty('milky-chocolate', 1)" class="tactile-btn w-8 h-8 rounded-full bg-raspberry text-white font-black text-sm shadow-sm">+</button>
           </div>
         </div>
       </div>
@@ -955,20 +970,27 @@
         <label class="block text-xs font-extrabold uppercase tracking-wider text-cocoa-espresso/75 mb-2">
           1. Fulfilment Method
         </label>
-        <div class="grid grid-cols-2 gap-2 p-1 rounded-full bg-pink-100/80">
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-full bg-pink-100/80">
           <button
             type="button"
             id="seg-pickup"
             onclick="setFulfilment('pickup')"
-            class="tactile-btn py-2.5 px-3 rounded-full bg-white text-cocoa-espresso font-extrabold text-xs sm:text-sm shadow-sm">
-            🛍️ Pickup (Free)
+            class="tactile-btn py-2.5 px-2 rounded-full bg-white text-cocoa-espresso font-extrabold text-[11px] sm:text-xs shadow-sm">
+            🛍️ Pickup
           </button>
           <button
             type="button"
             id="seg-delivery"
             onclick="setFulfilment('delivery')"
-            class="tactile-btn py-2.5 px-3 rounded-full text-cocoa-espresso/75 font-extrabold text-xs sm:text-sm">
-            🛵 Delivery / COD
+            class="tactile-btn py-2.5 px-2 rounded-full text-cocoa-espresso/75 font-extrabold text-[11px] sm:text-xs">
+            🛵 Delivery/COD
+          </button>
+          <button
+            type="button"
+            id="seg-postage"
+            onclick="setFulfilment('postage')"
+            class="tactile-btn py-2.5 px-2 rounded-full text-cocoa-espresso/75 font-extrabold text-[11px] sm:text-xs">
+            📦 Postage
           </button>
         </div>
 
@@ -992,19 +1014,19 @@
           </button>
         </div>
 
-        <!-- Delivery / COD Banner & Address Input -->
+        <!-- Delivery / COD or Postage Address Input -->
         <div id="delivery-options-box" class="mt-3 hidden space-y-2.5">
-          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200/80 text-xs text-amber-950 font-semibold leading-relaxed">
+          <div id="delivery-info-banner" class="p-3 rounded-2xl bg-amber-50 border border-amber-200/80 text-xs text-amber-950 font-semibold leading-relaxed">
             🛵 <strong>Delivery / COD available</strong> — fee charged according to location (confirmed by Nely via WhatsApp).
           </div>
           <div>
-            <label for="input-address" class="block text-[11px] font-extrabold text-cocoa-espresso/75 mb-1">
+            <label id="address-label" for="input-address" class="block text-[11px] font-extrabold text-cocoa-espresso/75 mb-1">
               Delivery Location / Address *
             </label>
             <input
               id="input-address"
               type="text"
-              placeholder="e.g. Pandan Perdana / Kolej Kediaman / Street & Postcode"
+              placeholder="e.g. Pandan Perdana / Full Postage Address & Postcode"
               class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-pink-200 text-sm text-cocoa-espresso focus:outline-none focus:border-raspberry" />
           </div>
         </div>
@@ -1043,41 +1065,6 @@
         </div>
       </div>
 
-      <!-- Optional Seller Google Sheets Sync Settings (Collapsible) -->
-      <details class="rounded-2xl bg-white/75 border border-pink-100 p-3 text-xs">
-        <summary class="font-extrabold text-cocoa-espresso/80 cursor-pointer select-none flex items-center justify-between">
-          <span>⚙️ Google Sheets Direct Sync Settings (Seller Setup)</span>
-          <span class="text-[11px] text-raspberry-dark">Optional</span>
-        </summary>
-        <div class="mt-3 space-y-2.5 text-[11px] text-cocoa-espresso/75">
-          <p>
-            By default, <strong>"Log Order to Google Form"</strong> copies your formatted order summary and opens the official Google Form. To enable silent 1-click background logging directly into your Google Sheet, paste your Google Form <code>entry.XXXX</code> field IDs or Apps Script Web App URL below:
-          </p>
-          <input id="cfg-script-url" type="url" placeholder="Apps Script Web App URL (optional)" class="w-full px-3 py-2 rounded-xl bg-white border border-pink-200 text-xs" />
-          <div class="grid grid-cols-2 gap-2">
-            <input id="cfg-entry-name" type="text" placeholder="entry.XXXX (Name)" class="w-full px-3 py-2 rounded-xl bg-white border border-pink-200 text-xs" />
-            <input id="cfg-entry-phone" type="text" placeholder="entry.XXXX (Phone)" class="w-full px-3 py-2 rounded-xl bg-white border border-pink-200 text-xs" />
-            <input id="cfg-entry-items" type="text" placeholder="entry.XXXX (Order Items)" class="w-full px-3 py-2 rounded-xl bg-white border border-pink-200 text-xs" />
-            <input id="cfg-entry-fulfilment" type="text" placeholder="entry.XXXX (Fulfilment)" class="w-full px-3 py-2 rounded-xl bg-white border border-pink-200 text-xs" />
-          </div>
-          <button type="button" onclick="saveSheetConfig()" class="tactile-btn px-3.5 py-1.5 rounded-full bg-cocoa-espresso text-white font-bold text-[11px]">
-            Save Sync Config
-          </button>
-        </div>
-      </details>
-
-      <!-- Expandable In-Page Google Form Preview -->
-      <div id="embedded-gform-wrap" class="hidden rounded-2xl overflow-hidden border border-pink-200 bg-white">
-        <div class="px-3.5 py-2 bg-raspberry-soft flex items-center justify-between">
-          <span class="text-xs font-extrabold text-raspberry-dark">Google Form Order Log</span>
-          <button type="button" onclick="toggleEmbeddedForm(false)" class="text-xs font-bold text-cocoa-espresso">Hide ▲</button>
-        </div>
-        <iframe
-          id="embedded-gform-iframe"
-          title="FourMelt Google Form"
-          class="w-full h-80 border-0"
-          loading="lazy"></iframe>
-      </div>
     </div>
 
     <!-- Dual Checkout Footer -->
@@ -1099,12 +1086,12 @@
           <span>💬 Order via WhatsApp (Nely)</span>
         </button>
 
-        <!-- Secondary CTA: Log Order to Google Form / Sheets -->
+        <!-- Secondary CTA: Submit Order to Sheets -->
         <button
           type="button"
           onclick="checkoutGoogleForm()"
           class="tactile-btn py-3.5 px-4 rounded-full bg-cocoa-espresso text-blush-cream font-extrabold text-xs sm:text-sm shadow-md hover:bg-cocoa-rich flex items-center justify-center gap-1.5">
-          <span>📊 Log Order to Google Form</span>
+          <span>📊 Submit Order to Sheet</span>
         </button>
       </div>
     </div>
@@ -1129,20 +1116,18 @@
      * ============================================================================
      */
     const WHATSAPP_NUMBER = '60105951609'; // Nely
-    const GOOGLE_FORM_VIEW_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdhCQqPUodBhiaw6Zc9DKQNP3UbvRBKzNjcewH5QetYpgX_7A/viewform';
-    const GOOGLE_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdhCQqPUodBhiaw6Zc9DKQNP3UbvRBKzNjcewH5QetYpgX_7A/formResponse';
 
     const PRICES = {
-      chocolate: 5,
-      'milk-chocolate': 6
+      chocolate: 3.5,
+      'milky-chocolate': 4
     };
 
     const state = {
       qty: {
         chocolate: 0,
-        'milk-chocolate': 0
+        'milky-chocolate': 0
       },
-      fulfilment: 'pickup', // 'pickup' | 'delivery'
+      fulfilment: 'pickup', // 'pickup' | 'delivery' | 'postage'
       pickupSpot: 'UPTM Campus', // 'UPTM Campus' | 'Taman Shamelin Perkasa'
       sheetOpen: false
     };
@@ -1154,9 +1139,9 @@
      */
     function getTotals() {
       const chocoQty = state.qty.chocolate;
-      const milkQty = state.qty['milk-chocolate'];
+      const milkQty = state.qty['milky-chocolate'];
       const totalCount = chocoQty + milkQty;
-      const subtotal = (chocoQty * PRICES.chocolate) + (milkQty * PRICES['milk-chocolate']);
+      const subtotal = (chocoQty * PRICES.chocolate) + (milkQty * PRICES['milky-chocolate']);
       return { chocoQty, milkQty, totalCount, subtotal };
     }
 
@@ -1167,7 +1152,7 @@
       syncAllUI();
 
       if (delta > 0) {
-        const label = itemKey === 'chocolate' ? 'Chocolate (RM 5)' : 'Milk Chocolate (RM 6)';
+        const label = itemKey === 'chocolate' ? 'Chocolate (RM 3.50)' : 'Milk Chocolate (RM 4.00)';
         showToast(`Added ${label} to bag`, '🍫');
       }
     }
@@ -1177,11 +1162,11 @@
 
       // Card counters
       document.getElementById('qty-chocolate').textContent = chocoQty;
-      document.getElementById('qty-milk-chocolate').textContent = milkQty;
+      document.getElementById('qty-milky-chocolate').textContent = milkQty;
 
       // Sheet counters
       document.getElementById('sheet-qty-chocolate').textContent = chocoQty;
-      document.getElementById('sheet-qty-milk-chocolate').textContent = milkQty;
+      document.getElementById('sheet-qty-milky-chocolate').textContent = milkQty;
 
       // Totals
       const formattedTotal = `RM ${subtotal.toFixed(2)}`;
@@ -1207,28 +1192,38 @@
       state.fulfilment = mode;
       const segPickup = document.getElementById('seg-pickup');
       const segDelivery = document.getElementById('seg-delivery');
+      const segPostage = document.getElementById('seg-postage');
       const pickupBox = document.getElementById('pickup-options-box');
       const deliveryBox = document.getElementById('delivery-options-box');
+      const banner = document.getElementById('delivery-info-banner');
+      const addrLabel = document.getElementById('address-label');
       const feeNote = document.getElementById('sheet-fee-note');
 
-      if (mode === 'pickup') {
-        segPickup.classList.add('bg-white', 'text-cocoa-espresso', 'shadow-sm');
-        segPickup.classList.remove('text-cocoa-espresso/75');
-        segDelivery.classList.remove('bg-white', 'text-cocoa-espresso', 'shadow-sm');
-        segDelivery.classList.add('text-cocoa-espresso/75');
+      [segPickup, segDelivery, segPostage].forEach(btn => {
+        btn.classList.remove('bg-white', 'text-cocoa-espresso', 'shadow-sm');
+        btn.classList.add('text-cocoa-espresso/75');
+      });
 
+      const activeBtn = mode === 'pickup' ? segPickup : mode === 'delivery' ? segDelivery : segPostage;
+      activeBtn.classList.add('bg-white', 'text-cocoa-espresso', 'shadow-sm');
+      activeBtn.classList.remove('text-cocoa-espresso/75');
+
+      if (mode === 'pickup') {
         pickupBox.classList.remove('hidden');
         deliveryBox.classList.add('hidden');
         feeNote.textContent = `Pickup: ${state.pickupSpot} (Free)`;
-      } else {
-        segDelivery.classList.add('bg-white', 'text-cocoa-espresso', 'shadow-sm');
-        segDelivery.classList.remove('text-cocoa-espresso/75');
-        segPickup.classList.remove('bg-white', 'text-cocoa-espresso', 'shadow-sm');
-        segPickup.classList.add('text-cocoa-espresso/75');
-
+      } else if (mode === 'delivery') {
         pickupBox.classList.add('hidden');
         deliveryBox.classList.remove('hidden');
+        banner.innerHTML = '🛵 <strong>Delivery / COD available</strong> — fee charged according to location (confirmed by Nely via WhatsApp).';
+        addrLabel.textContent = 'Delivery Location / Address *';
         feeNote.textContent = 'Delivery / COD: Fee charged by location';
+      } else {
+        pickupBox.classList.add('hidden');
+        deliveryBox.classList.remove('hidden');
+        banner.innerHTML = '📦 <strong>Postage available</strong> — postage fee charged according to location/weight (confirmed by Nely via WhatsApp).';
+        addrLabel.textContent = 'Full Postage Address & Postcode *';
+        feeNote.textContent = 'Postage: Fee charged by location';
       }
     }
 
@@ -1256,7 +1251,7 @@
 
     /**
      * ============================================================================
-     * 4. VALIDATION, FORMATTED RECEIPT, WHATSAPP & GOOGLE FORM / SHEETS
+     * 4. VALIDATION & WHATSAPP GENERATION
      * ============================================================================
      */
     function validateOrderForm() {
@@ -1282,9 +1277,9 @@
         return false;
       }
 
-      if (state.fulfilment === 'delivery' && !addrEl.value.trim()) {
+      if ((state.fulfilment === 'delivery' || state.fulfilment === 'postage') && !addrEl.value.trim()) {
         addrEl.focus();
-        showToast('Please enter your delivery location / address!', '📍');
+        showToast('Please enter your delivery/postage location!', '📍');
         return false;
       }
 
@@ -1308,7 +1303,9 @@
 
       const fulfilmentLine = state.fulfilment === 'pickup'
         ? `Pickup: ${state.pickupSpot} (Free)`
-        : `Delivery / COD — fee by location (${address})`;
+        : state.fulfilment === 'delivery'
+          ? `Delivery / COD — fee by location (${address})`
+          : `Postage — fee by location (${address})`;
 
       const lines = [
         '🍫 *NEW FOURMELT ORDER (@four.melt)* 🎀',
@@ -1317,285 +1314,242 @@
         `👤 *Name:* ${name}`,
         `📱 *Phone:* ${phone}`,
         '',
-        '🛍️ *Order Items:*',
+        '🛍️ *Order Items (First 50 Promo):*',
         ...itemLines,
-        '',
-        `💰 *Subtotal:* RM ${subtotal.toFixed(2)}`,
-        `🚚 *Fulfilment:* ${fulfilmentLine}`
-      ];
+        '🎁 *Freebies:* Free Cute Spoon & Free Wet Tissues',
+	  '',
+	  `💰 *Subtotal:* RM ${subtotal.toFixed(2)}`,
+	  `🚚 *Fulfilment:* ${fulfilmentLine}`
+	  ];
 
-      if (notes) {
-        lines.push(`📝 *Notes:* ${notes}`);
-      }
+	  if (notes) {
+	  lines.push(`📝 *Notes:* ${notes}`);
+	  }
 
-      return lines.join('\n');
-    }
+	  return lines.join('\n');
+	  }
 
-    function copyTextFallback(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-      } catch (err) {
-        // Ignore if blocked
-      }
-      document.body.removeChild(ta);
-    }
+	  function checkoutWhatsApp() {
+	  if (!validateOrderForm()) return;
+	  const summary = buildOrderSummaryText();
+	  const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summary)}`;
 
-    function checkoutWhatsApp() {
-      if (!validateOrderForm()) return;
-      const summary = buildOrderSummaryText();
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summary)}`;
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-    }
+	  // Attempt silent background log to Sheet if configured, but always open WhatsApp
+	  silentSheetLog();
+	  window.open(waUrl, '_blank', 'noopener,noreferrer');
+	  }
 
-    function toggleEmbeddedForm(show) {
-      const wrap = document.getElementById('embedded-gform-wrap');
-      const iframe = document.getElementById('embedded-gform-iframe');
-      if (show) {
-        if (!iframe.src) {
-          iframe.src = `${GOOGLE_FORM_VIEW_URL}?embedded=true`;
-        }
-        wrap.classList.remove('hidden');
-      } else {
-        wrap.classList.add('hidden');
-      }
-    }
+	  /**
+	  * ============================================================================
+	  * 5. SELLER GOOGLE APPS SCRIPT CONFIG
+	  * ============================================================================
+	  */
+	  function loadSheetConfig() {
+	  const defaults = {
+	  scriptUrl: 'https://script.google.com/macros/s/AKfycbz-wOS4O2MfHUlE2o08iR8zShp2Ar0ICDNwHzPnw3ZzcbAti27U7ixdYrTvrhdS9Dcr/exec', // PASTE APPS SCRIPT URL HERE TO HARDCODE IT
+	  };
+	  try {
+	  return { ...defaults, ...JSON.parse(localStorage.getItem('fourmelt_sheet_cfg') || '{}') };
+	  } catch (e) {
+	  return defaults;
+	  }
+	  }
 
-    async function checkoutGoogleForm() {
-      if (!validateOrderForm()) return;
+	  function saveSheetConfig() {
+	  const cfg = {
+	  scriptUrl: document.getElementById('cfg-script-url').value.trim(),
+	  };
+	  try {
+	  localStorage.setItem('fourmelt_sheet_cfg', JSON.stringify(cfg));
+	  showToast('Google Sheets Web App link saved!', '✅');
+	  } catch (e) {
+	  showToast('Could not save settings locally', '⚠️');
+	  }
+	  }
 
-      const summary = buildOrderSummaryText();
-      copyTextFallback(summary);
+	  function hydrateSheetConfigInputs() {
+	  const cfg = loadSheetConfig();
+	  if (cfg.scriptUrl) document.getElementById('cfg-script-url').value = cfg.scriptUrl;
+	  }
 
-      const { chocoQty, milkQty, subtotal } = getTotals();
-      const name = document.getElementById('input-name').value.trim();
-      const phone = document.getElementById('input-phone').value.trim();
-      const address = document.getElementById('input-address').value.trim();
-      const notes = document.getElementById('input-notes').value.trim();
-      const itemsCompact = [
-        chocoQty > 0 ? `Chocolate x${chocoQty}` : '',
-        milkQty > 0 ? `Milk Chocolate x${milkQty}` : ''
-      ].filter(Boolean).join(', ') + ` (RM ${subtotal.toFixed(2)})`;
-      const fulfilmentCompact = state.fulfilment === 'pickup'
-        ? `Pickup: ${state.pickupSpot}`
-        : `Delivery/COD: ${address}`;
+	  function silentSheetLog() {
+	  const cfg = loadSheetConfig();
+	  if (!cfg.scriptUrl) return false;
 
-      // Check optional saved seller sync settings (Apps Script Web App or Form entry.XXXX IDs)
-      const cfg = loadSheetConfig();
-      if (cfg.scriptUrl) {
-        try {
-          fetch(cfg.scriptUrl, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              timestamp: new Date().toISOString(),
-              name,
-              phone,
-              items: itemsCompact,
-              subtotal: subtotal.toFixed(2),
-              fulfilment: fulfilmentCompact,
-              notes
-            })
-          });
-        } catch (e) {
-          // Fallback to Google Form open below
-        }
-      }
+	  const { chocoQty, milkQty } = getTotals();
+	  const name = document.getElementById('input-name').value.trim();
+	  const phone = document.getElementById('input-phone').value.trim();
+	  const address = document.getElementById('input-address').value.trim();
+	  const notes = document.getElementById('input-notes').value.trim();
 
-      if (cfg.entryName || cfg.entryPhone || cfg.entryItems || cfg.entryFulfilment) {
-        const formData = new URLSearchParams();
-        if (cfg.entryName) formData.append(cfg.entryName, name);
-        if (cfg.entryPhone) formData.append(cfg.entryPhone, phone);
-        if (cfg.entryItems) formData.append(cfg.entryItems, itemsCompact);
-        if (cfg.entryFulfilment) formData.append(cfg.entryFulfilment, `${fulfilmentCompact}${notes ? ' | Note: ' + notes : ''}`);
+	  const fulfilmentText = state.fulfilment === 'pickup'
+	  ? `Pickup: ${state.pickupSpot}`
+	  : `${state.fulfilment === 'delivery' ? 'Delivery/COD' : 'Postage'}: ${address}`;
 
-        try {
-          fetch(GOOGLE_FORM_RESPONSE_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            body: formData
-          });
-          showToast('Logged directly to Google Sheets & copied receipt!', '📊');
-          return;
-        } catch (e) {
-          // Continue to open form
-        }
-      }
+	  const notesWithFulfilment = notes
+	  ? `${fulfilmentText} | Note: ${notes}`
+	  : fulfilmentText;
 
-      showToast('Order summary copied! Paste or submit in Google Form', '📋');
-      toggleEmbeddedForm(true);
-      window.open(GOOGLE_FORM_VIEW_URL, '_blank', 'noopener,noreferrer');
-    }
+	  try {
+	  fetch(cfg.scriptUrl, {
+	  method: 'POST',
+	  mode: 'no-cors',
+	  headers: { 'Content-Type': 'application/json' },
+	  body: JSON.stringify({
+	  name,
+	  phone,
+	  chocoQty,
+	  milkQty,
+	  notesWithFulfilment
+	  })
+	  });
+	  return true;
+	  } catch (e) {
+	  return false;
+	  }
+	  }
 
-    /**
-     * ============================================================================
-     * 5. SELLER GOOGLE SHEETS CONFIG PERSISTENCE
-     * ============================================================================
-     */
-    function loadSheetConfig() {
-      try {
-        return JSON.parse(localStorage.getItem('fourmelt_sheet_cfg') || '{}');
-      } catch (e) {
-        return {};
-      }
-    }
+	  async function checkoutGoogleForm() {
+	  if (!validateOrderForm()) return;
 
-    function saveSheetConfig() {
-      const cfg = {
-        scriptUrl: document.getElementById('cfg-script-url').value.trim(),
-        entryName: document.getElementById('cfg-entry-name').value.trim(),
-        entryPhone: document.getElementById('cfg-entry-phone').value.trim(),
-        entryItems: document.getElementById('cfg-entry-items').value.trim(),
-        entryFulfilment: document.getElementById('cfg-entry-fulfilment').value.trim()
-      };
-      try {
-        localStorage.setItem('fourmelt_sheet_cfg', JSON.stringify(cfg));
-        showToast('Google Sheets sync settings saved!', '✅');
-      } catch (e) {
-        showToast('Could not save settings locally', '⚠️');
-      }
-    }
+	  const cfg = loadSheetConfig();
+	  if (!cfg.scriptUrl) {
+	  showToast('No Web App URL configured. Please add one in Seller Setup.', '⚠️');
+	  return;
+	  }
 
-    function hydrateSheetConfigInputs() {
-      const cfg = loadSheetConfig();
-      if (cfg.scriptUrl) document.getElementById('cfg-script-url').value = cfg.scriptUrl;
-      if (cfg.entryName) document.getElementById('cfg-entry-name').value = cfg.entryName;
-      if (cfg.entryPhone) document.getElementById('cfg-entry-phone').value = cfg.entryPhone;
-      if (cfg.entryItems) document.getElementById('cfg-entry-items').value = cfg.entryItems;
-      if (cfg.entryFulfilment) document.getElementById('cfg-entry-fulfilment').value = cfg.entryFulfilment;
-    }
+	  silentSheetLog();
+	  showToast('Order successfully logged to Google Sheets!', '📊');
 
-    /**
-     * ============================================================================
-     * 6. APPLE FLUID SPRING PHYSICS (DRAGGABLE HERO + GESTURE ORDER SHEET)
-     * ============================================================================
-     */
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	  // Close sheet
+	  setTimeout(() => closeOrderSheet(), 1500);
+	  }
 
-    class Spring1D {
-      constructor(value = 0, stiffness = 240, damping = 20) {
-        this.value = value;
-        this.target = value;
-        this.velocity = 0;
-        this.stiffness = stiffness;
-        this.damping = damping;
-      }
-      step(dt) {
-        const force = -this.stiffness * (this.value - this.target);
-        const damp = -this.damping * this.velocity;
-        this.velocity += (force + damp) * dt;
-        this.value += this.velocity * dt;
-      }
-    }
+	  /**
+	  * ============================================================================
+	  * 6. APPLE FLUID SPRING PHYSICS (DRAGGABLE HERO + GESTURE ORDER SHEET)
+	  * ============================================================================
+	  */
+	  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function initDraggableHeroActors() {
-      if (prefersReducedMotion) return;
+	  class Spring1D {
+	  constructor(value = 0, stiffness = 240, damping = 20) {
+	  this.value = value;
+	  this.target = value;
+	  this.velocity = 0;
+	  this.stiffness = stiffness;
+	  this.damping = damping;
+	  }
+	  step(dt) {
+	  const force = -this.stiffness * (this.value - this.target);
+	  const damp = -this.damping * this.velocity;
+	  this.velocity += (force + damp) * dt;
+	  this.value += this.velocity * dt;
+	  }
+	  }
 
-      const stage = document.getElementById('hero-physics-stage');
-      const actors = document.querySelectorAll('[data-spring-actor]');
-      const controllers = [];
+	  function initDraggableHeroActors() {
+	  if (prefersReducedMotion) return;
 
-      actors.forEach(el => {
-        const computed = getComputedStyle(el);
-        const baseX = parseFloat(computed.getPropertyValue('--base-x')) || 0;
-        const baseY = parseFloat(computed.getPropertyValue('--base-y')) || 0;
-        const baseRot = parseFloat(computed.getPropertyValue('--base-rot')) || 0;
+	  const stage = document.getElementById('hero-physics-stage');
+	  const actors = document.querySelectorAll('[data-spring-actor]');
+	  const controllers = [];
 
-        const sx = new Spring1D(baseX, 230, 19);
-        const sy = new Spring1D(baseY, 230, 19);
-        const srot = new Spring1D(baseRot, 210, 18);
-        const sscale = new Spring1D(1, 320, 22);
+	  actors.forEach(el => {
+	  const computed = getComputedStyle(el);
+	  const baseX = parseFloat(computed.getPropertyValue('--base-x')) || 0;
+	  const baseY = parseFloat(computed.getPropertyValue('--base-y')) || 0;
+	  const baseRot = parseFloat(computed.getPropertyValue('--base-rot')) || 0;
 
-        let isDragging = false;
-        let grabOffsetX = 0;
-        let grabOffsetY = 0;
-        let trail = [];
+	  const sx = new Spring1D(baseX, 230, 19);
+	  const sy = new Spring1D(baseY, 230, 19);
+	  const srot = new Spring1D(baseRot, 210, 18);
+	  const sscale = new Spring1D(1, 320, 22);
 
-        el.addEventListener('pointerdown', e => {
-          e.preventDefault();
-          el.setPointerCapture(e.pointerId);
-          isDragging = true;
+	  let isDragging = false;
+	  let grabOffsetX = 0;
+	  let grabOffsetY = 0;
+	  let trail = [];
 
-          const rect = stage.getBoundingClientRect();
-          const cx = rect.left + rect.width / 2;
-          const cy = rect.top + rect.height / 2;
+	  el.addEventListener('pointerdown', e => {
+	  e.preventDefault();
+	  el.setPointerCapture(e.pointerId);
+	  isDragging = true;
 
-          grabOffsetX = (e.clientX - cx) - sx.value;
-          grabOffsetY = (e.clientY - cy) - sy.value;
-          sx.velocity = 0;
-          sy.velocity = 0;
-          sscale.target = 1.08;
-          trail = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
-        });
+	  const rect = stage.getBoundingClientRect();
+	  const cx = rect.left + rect.width / 2;
+	  const cy = rect.top + rect.height / 2;
 
-        el.addEventListener('pointermove', e => {
-          if (!isDragging) return;
-          const rect = stage.getBoundingClientRect();
-          const cx = rect.left + rect.width / 2;
-          const cy = rect.top + rect.height / 2;
+	  grabOffsetX = (e.clientX - cx) - sx.value;
+	  grabOffsetY = (e.clientY - cy) - sy.value;
+	  sx.velocity = 0;
+	  sy.velocity = 0;
+	  sscale.target = 1.08;
+	  trail = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
+	  });
 
-          const nx = (e.clientX - cx) - grabOffsetX;
-          const ny = (e.clientY - cy) - grabOffsetY;
+	  el.addEventListener('pointermove', e => {
+	  if (!isDragging) return;
+	  const rect = stage.getBoundingClientRect();
+	  const cx = rect.left + rect.width / 2;
+	  const cy = rect.top + rect.height / 2;
 
-          sx.value = nx;
-          sx.target = nx;
-          sy.value = ny;
-          sy.target = ny;
-          srot.target = baseRot + Math.max(-24, Math.min(24, (nx - baseX) * 0.08));
+	  const nx = (e.clientX - cx) - grabOffsetX;
+	  const ny = (e.clientY - cy) - grabOffsetY;
 
-          trail.push({ x: e.clientX, y: e.clientY, t: performance.now() });
-          if (trail.length > 5) trail.shift();
-        });
+	  sx.value = nx;
+	  sx.target = nx;
+	  sy.value = ny;
+	  sy.target = ny;
+	  srot.target = baseRot + Math.max(-24, Math.min(24, (nx - baseX) * 0.08));
 
-        const endDrag = () => {
-          if (!isDragging) return;
-          isDragging = false;
-          let vx = 0;
-          let vy = 0;
-          if (trail.length >= 2) {
-            const first = trail[0];
-            const last = trail[trail.length - 1];
-            const dt = (last.t - first.t) / 1000;
-            if (dt > 0.004) {
-              vx = Math.max(-1800, Math.min(1800, (last.x - first.x) / dt));
-              vy = Math.max(-1800, Math.min(1800, (last.y - first.y) / dt));
-            }
-          }
-          sx.velocity = vx;
-          sy.velocity = vy;
-          sx.target = baseX;
-          sy.target = baseY;
-          srot.target = baseRot;
-          sscale.target = 1;
-        };
+	  trail.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+	  if (trail.length > 5) trail.shift();
+	  });
 
-        el.addEventListener('pointerup', endDrag);
-        el.addEventListener('pointercancel', endDrag);
+	  const endDrag = () => {
+	  if (!isDragging) return;
+	  isDragging = false;
+	  let vx = 0;
+	  let vy = 0;
+	  if (trail.length >= 2) {
+	  const first = trail[0];
+	  const last = trail[trail.length - 1];
+	  const dt = (last.t - first.t) / 1000;
+	  if (dt > 0.004) {
+	  vx = Math.max(-1800, Math.min(1800, (last.x - first.x) / dt));
+	  vy = Math.max(-1800, Math.min(1800, (last.y - first.y) / dt));
+	  }
+	  }
+	  sx.velocity = vx;
+	  sy.velocity = vy;
+	  sx.target = baseX;
+	  sy.target = baseY;
+	  srot.target = baseRot;
+	  sscale.target = 1;
+	  };
 
-        controllers.push({
-          update(dt) {
-            if (!isDragging) {
-              sx.step(dt);
-              sy.step(dt);
-            }
-            srot.step(dt);
-            sscale.step(dt);
-            el.style.transform = `translate3d(${sx.value.toFixed(2)}px, ${sy.value.toFixed(2)}px, 0) rotate(${srot.value.toFixed(2)}deg) scale(${sscale.value.toFixed(3)})`;
-          }
-        });
-      });
+	  el.addEventListener('pointerup', endDrag);
+	  el.addEventListener('pointercancel', endDrag);
 
-      let lastTime = performance.now();
-      function loop(now) {
-        const dt = Math.min(0.032, (now - lastTime) / 1000);
-        lastTime = now;
-        for (let i = 0; i < controllers.length; i++) {
+	  controllers.push({
+	  update(dt) {
+	  if (!isDragging) {
+	  sx.step(dt);
+	  sy.step(dt);
+	  }
+	  srot.step(dt);
+	  sscale.step(dt);
+	  el.style.transform = `translate3d(${sx.value.toFixed(2)}px, ${sy.value.toFixed(2)}px, 0) rotate(${srot.value.toFixed(2)}deg) scale(${sscale.value.toFixed(3)})`;
+	  }
+	  });
+	  });
+
+	  let lastTime = performance.now();
+	  function loop(now) {
+	  const dt = Math.min(0.032, (now - lastTime) / 1000);
+	  lastTime = now;
+	  for (let i = 0; i < controllers.length; i++) {
           controllers[i].update(dt);
         }
         requestAnimationFrame(loop);
