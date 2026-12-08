@@ -597,16 +597,21 @@
 
           <!-- Promo & Freebies Banner -->
           <div class="mt-3 max-w-xl mx-auto rounded-2xl bg-blush-cream/95 text-cocoa-espresso px-4 py-3 shadow-md border border-white">
-            <div class="text-xs sm:text-sm font-extrabold text-raspberry-dark">
-              ✨ Promo: Chocolate RM 3.50 • Milky Chocolate RM 4.00
-            </div>
-            <div class="text-[11px] sm:text-xs font-bold text-cocoa-espresso/85 mt-1">
-              🎁 FREE Cute Spoon &amp; FREE Wet Tissues with every order!
-            </div>
-            <div class="text-[11px] text-cocoa-espresso/60 mt-1">
-              Regular Price: Choco RM 5 • Milky Choco RM 6 • Combo RM 9.90
-            </div>
-          </div>
+			  <div class="text-center space-y-1">
+				  <p class="font-extrabold text-raspberry text-sm sm:text-base">
+					  ✨ Promo: Chocolate RM 3.50 • Milky Chocolate RM 4.00
+				  </p>
+				  <p class="text-xs font-bold text-cocoa-espresso">
+					  🎁 FREE Cute Spoon &amp; FREE Wet Tissues with every order!
+				  </p>
+				  <p class="text-[11px] font-semibold text-cocoa-espresso/75">
+					  Regular Price: Choco RM 5 • Milky Choco RM 6 • Combo RM 9.90
+				  </p>
+				  <div id="promo-limit-badge"
+					class="inline-block mt-1 px-3 py-1 rounded-full bg-raspberry-soft/80 border border-raspberry/30 text-[11px] font-extrabold text-cocoa-espresso">
+					  🔥 Valid for First 50 Orders Only!
+				  </div>
+			  </div>
         </div>
 
         <!-- 2 Variations Grid -->
@@ -1165,6 +1170,43 @@
       <span id="toast-text" class="truncate">Updated order bag!</span>
     </div>
   </div>
+	
+	<!-- ORDER RECEIPT POPUP MODAL -->
+	<div id="order-receipt-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+		<div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-raspberry/30 overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+
+			<!-- Header -->
+			<div class="bg-raspberry-soft/70 px-5 py-4 text-center border-b border-raspberry/20">
+				<div class="text-2xl mb-1">🧾✨</div>
+				<h3 class="text-base font-extrabold text-cocoa-espresso">FourMelt Order Receipt</h3>
+				<p class="text-[11px] font-semibold text-cocoa-espresso/75">@four.melt • Order Submitted!</p>
+			</div>
+
+			<!-- Screenshot Prompt Banner -->
+			<div class="mx-4 mt-4 px-3 py-2.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold text-center">
+				📸 Please screenshot this receipt & send it to Nely on WhatsApp to confirm your order!
+			</div>
+
+			<!-- Receipt Details -->
+			<div id="receipt-modal-body" class="p-5 text-xs text-cocoa-espresso space-y-2.5">
+				<!-- Populated dynamically by JS -->
+			</div>
+
+			<!-- Action Buttons -->
+			<div class="px-5 pb-5 space-y-2">
+				<button type="button" onclick="sendReceiptWhatsApp()"
+				  class="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer">
+					<span>💬 Send Order to Nely on WhatsApp</span>
+				</button>
+
+				<button type="button" onclick="closeReceiptModal()"
+				  class="w-full py-2.5 px-4 rounded-2xl bg-cocoa-espresso/5 hover:bg-cocoa-espresso/10 text-cocoa-espresso/80 font-bold text-xs transition-all cursor-pointer">
+					Done / Close
+				</button>
+			</div>
+		</div>
+	</div>
+	
 
 	<script>
 		/**
@@ -1173,6 +1215,8 @@
 		* ============================================================================
 		*/
 		const WHATSAPP_NUMBER = '60105951609'; // Nely
+
+		const MAX_PROMO_ORDERS = 50;
 
 		const PRICES = {
 		chocolate: 3.5,
@@ -1184,13 +1228,48 @@
 		chocolate: 0,
 		'milky-chocolate': 0
 		},
-		fulfilment: 'pickup', // 'pickup' | 'delivery' | 'postage'
-		pickupSpot: 'UPTM Campus', // 'UPTM Campus' | 'Taman Shamelin Perkasa'
-		paymentMethod: 'COD', // 'COD' | 'QR / Bank Transfer'
+		isPromoActive: true,
+		ordersCount: 0,
+		fulfilment: 'pickup',
+		pickupSpot: 'UPTM Campus',
+		paymentMethod: 'COD',
 		receiptBase64: '',
 		receiptName: '',
 		sheetOpen: false
 		};
+
+		async function checkPromoStatus() {
+		const cfg = loadSheetConfig();
+		if (!cfg.scriptUrl) return;
+
+		try {
+		const res = await fetch(cfg.scriptUrl);
+		const data = await res.json();
+		const count = Number(data.orderCount) || 0;
+		state.ordersCount = count;
+
+		const badge = document.getElementById('promo-limit-badge');
+
+		if (count >= MAX_PROMO_ORDERS) {
+		// Promo sold out -> switch to regular pricing
+		state.isPromoActive = false;
+		PRICES.chocolate = 5;
+		PRICES['milky-chocolate'] = 6;
+
+		if (badge) {
+		badge.textContent = '📢 First 50 Promo Ended — Regular Prices Apply';
+		}
+		syncAllUI();
+		} else {
+		const remaining = MAX_PROMO_ORDERS - count;
+		if (badge) {
+		badge.textContent = `🔥 First 50 Orders Only • ${remaining} of 50 promo spots left!`;
+		}
+		}
+		} catch (e) {
+		// Fallback: keep promo active if offline/blocked
+		}
+		}
 
 		/**
 		* ============================================================================
@@ -1212,7 +1291,9 @@
 		syncAllUI();
 
 		if (delta > 0) {
-		const label = itemKey === 'chocolate' ? 'Chocolate (RM 3.50)' : 'Milk Chocolate (RM 4.00)';
+		const label = itemKey === 'chocolate'
+		? `Chocolate (RM ${PRICES.chocolate.toFixed(2)})`
+		: `Milk Chocolate (RM ${PRICES['milky-chocolate'].toFixed(2)})`;
 		showToast(`Added ${label} to bag`, '🍫');
 		}
 		}
@@ -1417,12 +1498,16 @@
 		const address = document.getElementById('input-address').value.trim();
 		const notes = document.getElementById('input-notes').value.trim();
 
+		// Switches the WhatsApp section header based on whether promo is still active
+		const orderHeader = state.isPromoActive
+		? '🛍️ *Order Items (First 50 Promo):*'
+		: '🛍️ *Order Items (Regular Price):*';
+
 		const itemLines = [];
 		if (chocoQty > 0) {
 		itemLines.push(`• Chocolate (Callebaut 811) x${chocoQty} — RM ${(chocoQty * PRICES.chocolate).toFixed(2)}`);
 		}
 		if (milkQty > 0) {
-		// FIXED: changed PRICES['milk-chocolate'] -> PRICES['milky-chocolate']
 		itemLines.push(`• Milk Chocolate (Callebaut 823) x${milkQty} — RM ${(milkQty * PRICES['milky-chocolate']).toFixed(2)}`);
 		}
 
@@ -1443,7 +1528,7 @@
 		`👤 *Name:* ${name}`,
 		`📱 *Phone:* ${phone}`,
 		'',
-		'🛍️ *Order Items (First 50 Promo):*',
+		orderHeader,
 		...itemLines,
 		'🎁 *Freebies:* Free Cute Spoon & Free Wet Tissues',
 		'',
@@ -1458,7 +1543,7 @@
 
 		return lines.join('\n');
 		}
-
+		
 		function checkoutWhatsApp() {
 		if (!validateOrderForm()) return;
 		const summary = buildOrderSummaryText();
@@ -1543,6 +1628,175 @@
 		}
 		}
 
+		let lastWhatsAppSummary = '';
+
+  function showReceiptModal() {
+    const { chocoQty, milkQty, subtotal } = getTotals();
+    const name = document.getElementById('input-name').value.trim();
+    const phone = document.getElementById('input-phone').value.trim();
+    const address = document.getElementById('input-address').value.trim();
+    const notes = document.getElementById('input-notes').value.trim();
+    const timestamp = new Date().toLocaleString('en-MY', {
+      dateStyle: 'medium',
+      timeStyle: 'short'
+    });
+
+    lastWhatsAppSummary = buildOrderSummaryText();
+
+    const fulfilmentText = state.fulfilment === 'pickup'
+      ? `Pickup: ${state.pickupSpot} (Free)`
+      : state.fulfilment === 'delivery'
+        ? `Delivery / COD (${address})`
+        : `Postage (${address})`;
+
+    let itemsHtml = '';
+    if (chocoQty > 0) {
+      itemsHtml += `
+        <div class="flex justify-between">
+          <span>Chocolate (811) × ${chocoQty}</span>
+          <span class="font-bold">RM ${(chocoQty * PRICES.chocolate).toFixed(2)}</span>
+        </div>`;
+    }
+    if (milkQty > 0) {
+      itemsHtml += `
+        <div class="flex justify-between">
+          <span>Milk Chocolate (823) × ${milkQty}</span>
+          <span class="font-bold">RM ${(milkQty * PRICES['milky-chocolate']).toFixed(2)}</span>
+        </div>`;
+    }
+
+    document.getElementById('receipt-modal-body').innerHTML = `
+      <div class="flex justify-between text-[11px] text-cocoa-espresso/65 border-b border-dashed border-cocoa-espresso/15 pb-2">
+        <span>Date & Time</span>
+        <span>${timestamp}</span>
+      </div>
+
+      <div class="space-y-1 border-b border-dashed border-cocoa-espresso/15 pb-2.5">
+        <div><span class="opacity-70">Name:</span> <strong>${name}</strong></div>
+        <div><span class="opacity-70">Phone:</span> <strong>${phone}</strong></div>
+        <div><span class="opacity-70">Fulfilment:</span> <strong>${fulfilmentText}</strong></div>
+        <div><span class="opacity-70">Payment:</span> <strong>${state.paymentMethod}</strong></div>
+        ${notes ? `<div><span class="opacity-70">Notes:</span> <span>${notes}</span></div>` : ''}
+      </div>
+
+      <div class="space-y-1.5 border-b border-dashed border-cocoa-espresso/15 pb-2.5">
+        ${itemsHtml}
+        <div class="text-[11px] text-emerald-700 font-semibold">
+          🎁 Free Cute Spoon & Wet Tissues
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center text-sm font-extrabold pt-0.5">
+        <span>Subtotal</span>
+        <span class="text-raspberry">RM ${subtotal.toFixed(2)}</span>
+      </div>
+		`;
+
+		document.getElementById('order-receipt-modal').classList.remove('hidden');
+		}
+
+		function closeReceiptModal() {
+		document.getElementById('order-receipt-modal').classList.add('hidden');
+		}
+
+		function sendReceiptWhatsApp() {
+		const text = lastWhatsAppSummary || buildOrderSummaryText();
+		const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+		window.open(waUrl, '_blank', 'noopener,noreferrer');
+		}
+
+		let lastWhatsAppSummary = '';
+
+		function showReceiptModal() {
+		const { chocoQty, milkQty, subtotal } = getTotals();
+		const name = document.getElementById('input-name').value.trim();
+		const phone = document.getElementById('input-phone').value.trim();
+		const address = document.getElementById('input-address').value.trim();
+		const notes = document.getElementById('input-notes').value.trim();
+		const timestamp = new Date().toLocaleString('en-MY', {
+		dateStyle: 'medium',
+		timeStyle: 'short'
+		});
+
+		lastWhatsAppSummary = buildOrderSummaryText();
+
+		const fulfilmentText = state.fulfilment === 'pickup'
+		? `Pickup: ${state.pickupSpot} (Free)`
+		: state.fulfilment === 'delivery'
+		? `Delivery / COD (${address})`
+		: `Postage (${address})`;
+
+		let itemsHtml = '';
+		if (chocoQty > 0) {
+		itemsHtml += `
+		<div class="flex justify-between">
+			<span>Chocolate (811) × ${chocoQty}</span>
+			<span class="font-bold">RM ${(chocoQty * PRICES.chocolate).toFixed(2)}</span>
+		</div>`;
+		}
+		if (milkQty > 0) {
+		itemsHtml += `
+		<div class="flex justify-between">
+			<span>Milk Chocolate (823) × ${milkQty}</span>
+			<span class="font-bold">RM ${(milkQty * PRICES['milky-chocolate']).toFixed(2)}</span>
+		</div>`;
+		}
+
+		document.getElementById('receipt-modal-body').innerHTML = `
+		<div class="flex justify-between text-[11px] text-cocoa-espresso/65 border-b border-dashed border-cocoa-espresso/15 pb-2">
+			<span>Date & Time</span>
+			<span>${timestamp}</span>
+		</div>
+
+		<div class="space-y-1 border-b border-dashed border-cocoa-espresso/15 pb-2.5">
+			<div>
+				<span class="opacity-70">Name:</span>
+				<strong>${name}</strong>
+			</div>
+			<div>
+				<span class="opacity-70">Phone:</span>
+				<strong>${phone}</strong>
+			</div>
+			<div>
+				<span class="opacity-70">Fulfilment:</span>
+				<strong>${fulfilmentText}</strong>
+			</div>
+			<div>
+				<span class="opacity-70">Payment:</span>
+				<strong>${state.paymentMethod}</strong>
+			</div>
+			${notes ? `<div>
+				<span class="opacity-70">Notes:</span>
+				<span>${notes}</span>
+			</div>` : ''}
+		</div>
+
+		<div class="space-y-1.5 border-b border-dashed border-cocoa-espresso/15 pb-2.5">
+			${itemsHtml}
+			<div class="text-[11px] text-emerald-700 font-semibold">
+				🎁 Free Cute Spoon & Wet Tissues
+			</div>
+		</div>
+
+		<div class="flex justify-between items-center text-sm font-extrabold pt-0.5">
+			<span>Subtotal</span>
+			<span class="text-raspberry">RM ${subtotal.toFixed(2)}</span>
+		</div>
+		`;
+
+		document.getElementById('order-receipt-modal').classList.remove('hidden');
+		}
+
+		function closeReceiptModal() {
+		document.getElementById('order-receipt-modal').classList.add('hidden');
+		}
+
+		function sendReceiptWhatsApp() {
+		const text = lastWhatsAppSummary || buildOrderSummaryText();
+		const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+		window.open(waUrl, '_blank', 'noopener,noreferrer');
+		}
+
 		async function checkoutGoogleForm() {
 		if (!validateOrderForm()) return;
 
@@ -1553,8 +1807,8 @@
 		}
 
 		silentSheetLog();
-		showToast('Order & receipt logged to Google Sheets!', '📊');
-		setTimeout(() => closeOrderSheet(), 1500);
+		closeOrderSheet();
+		showReceiptModal();
 		}
 
 		/**
