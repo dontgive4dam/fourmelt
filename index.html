@@ -1063,6 +1063,63 @@
             placeholder="e.g. Preferred pickup time after 2pm"
             class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-pink-200 text-sm text-cocoa-espresso focus:outline-none focus:border-raspberry" />
         </div>
+		  <!-- Payment Method Section -->
+		  <div class="mt-4">
+			  <label class="block text-xs font-bold uppercase tracking-wider text-cocoa-espresso/80 mb-2">
+				  Payment Method *
+			  </label>
+			  <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-cocoa-espresso/5">
+				  <button type="button" id="pay-cod" onclick="setPaymentMethod('COD')"
+					class="py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-cocoa-espresso shadow-sm transition-all">
+					  💵 Cash on Delivery (COD)
+				  </button>
+				  <button type="button" id="pay-qr" onclick="setPaymentMethod('QR / Bank Transfer')"
+					class="py-2.5 px-3 rounded-xl text-xs font-bold text-cocoa-espresso/75 transition-all">
+					  📲 QR / Bank Transfer
+				  </button>
+			  </div>
+
+			  <!-- QR & Bank Islam Box (Hidden when COD is selected) -->
+			  <div id="qr-transfer-box" class="hidden mt-3 p-4 rounded-2xl border border-raspberry/30 bg-raspberry-soft/40 text-center">
+				  <p class="text-xs font-bold text-cocoa-espresso mb-2">
+					  Scan DuitNow QR or Transfer to Bank Islam
+				  </p>
+				  <img src="bank-islam-qr.jpg" alt="Bank Islam DuitNow QR"
+					class="w-48 h-auto mx-auto rounded-xl border border-raspberry/20 shadow-sm mb-3">
+
+					  <div class="bg-white/90 rounded-xl p-3 text-xs text-cocoa-espresso space-y-1 mb-3 border border-cocoa-espresso/10">
+						  <div>
+							  <span class="opacity-70">Bank:</span>
+							  <strong>Bank Islam</strong>
+						  </div>
+						  <div class="flex items-center justify-center gap-2">
+							  <span>
+								  <span class="opacity-70">Account No:</span>
+								  <strong id="bank-acc-no">02057028008258</strong>
+							  </span>
+							  <button type="button" onclick="copyBankAccount()"
+								class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-raspberry-soft text-cocoa-espresso border border-raspberry/40">
+								  Copy
+							  </button>
+						  </div>
+						  <div>
+							  <span class="opacity-70">Name:</span>
+							  <strong>Sharifah Nur Qistina</strong>
+						  </div>
+					  </div>
+
+					  <div class="text-left">
+						  <label for="input-receipt" class="block text-xs font-bold text-cocoa-espresso mb-1">
+							  Upload Payment Receipt *
+						  </label>
+						  <input type="file" id="input-receipt" accept="image/*,application/pdf" onchange="handleReceiptUpload(event)"
+							class="block w-full text-xs text-cocoa-espresso file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-white file:text-cocoa-espresso hover:file:bg-raspberry-soft/60 cursor-pointer">
+							  <p id="receipt-file-label" class="hidden mt-1.5 text-[11px] font-semibold text-emerald-700"></p>
+							  <img id="receipt-preview" alt="Receipt Preview"
+								class="hidden mt-2 max-h-36 mx-auto rounded-xl border border-cocoa-espresso/15 shadow-sm">
+							  </div>
+				  </div>
+		  </div>
       </div>
 
     </div>
@@ -1109,627 +1166,702 @@
     </div>
   </div>
 
-  <script>
-    /**
-     * ============================================================================
-     * 1. ORDER STATE & CONSTANTS
-     * ============================================================================
-     */
-    const WHATSAPP_NUMBER = '60105951609'; // Nely
+	<script>
+		/**
+		* ============================================================================
+		* 1. ORDER STATE & CONSTANTS
+		* ============================================================================
+		*/
+		const WHATSAPP_NUMBER = '60105951609'; // Nely
 
-    const PRICES = {
-      chocolate: 3.5,
-      'milky-chocolate': 4
-    };
+		const PRICES = {
+		chocolate: 3.5,
+		'milky-chocolate': 4
+		};
 
-    const state = {
-      qty: {
-        chocolate: 0,
-        'milky-chocolate': 0
-      },
-      fulfilment: 'pickup', // 'pickup' | 'delivery' | 'postage'
-      pickupSpot: 'UPTM Campus', // 'UPTM Campus' | 'Taman Shamelin Perkasa'
-      sheetOpen: false
-    };
+		const state = {
+		qty: {
+		chocolate: 0,
+		'milky-chocolate': 0
+		},
+		fulfilment: 'pickup', // 'pickup' | 'delivery' | 'postage'
+		pickupSpot: 'UPTM Campus', // 'UPTM Campus' | 'Taman Shamelin Perkasa'
+		paymentMethod: 'COD', // 'COD' | 'QR / Bank Transfer'
+		receiptBase64: '',
+		receiptName: '',
+		sheetOpen: false
+		};
 
-    /**
-     * ============================================================================
-     * 2. QUANTITY & UI SYNCHRONIZATION
-     * ============================================================================
-     */
-    function getTotals() {
-      const chocoQty = state.qty.chocolate;
-      const milkQty = state.qty['milky-chocolate'];
-      const totalCount = chocoQty + milkQty;
-      const subtotal = (chocoQty * PRICES.chocolate) + (milkQty * PRICES['milky-chocolate']);
-      return { chocoQty, milkQty, totalCount, subtotal };
-    }
+		/**
+		* ============================================================================
+		* 2. QUANTITY & UI SYNCHRONIZATION
+		* ============================================================================
+		*/
+		function getTotals() {
+		const chocoQty = state.qty.chocolate;
+		const milkQty = state.qty['milky-chocolate'];
+		const totalCount = chocoQty + milkQty;
+		const subtotal = (chocoQty * PRICES.chocolate) + (milkQty * PRICES['milky-chocolate']);
+		return { chocoQty, milkQty, totalCount, subtotal };
+		}
 
-    function updateQty(itemKey, delta) {
-      const next = Math.max(0, (state.qty[itemKey] || 0) + delta);
-      if (next === state.qty[itemKey]) return;
-      state.qty[itemKey] = next;
-      syncAllUI();
+		function updateQty(itemKey, delta) {
+		const next = Math.max(0, (state.qty[itemKey] || 0) + delta);
+		if (next === state.qty[itemKey]) return;
+		state.qty[itemKey] = next;
+		syncAllUI();
 
-      if (delta > 0) {
-        const label = itemKey === 'chocolate' ? 'Chocolate (RM 3.50)' : 'Milk Chocolate (RM 4.00)';
-        showToast(`Added ${label} to bag`, '🍫');
-      }
-    }
+		if (delta > 0) {
+		const label = itemKey === 'chocolate' ? 'Chocolate (RM 3.50)' : 'Milk Chocolate (RM 4.00)';
+		showToast(`Added ${label} to bag`, '🍫');
+		}
+		}
 
-    function syncAllUI() {
-      const { chocoQty, milkQty, totalCount, subtotal } = getTotals();
+		function syncAllUI() {
+		const { chocoQty, milkQty, totalCount, subtotal } = getTotals();
 
-      // Card counters
-      document.getElementById('qty-chocolate').textContent = chocoQty;
-      document.getElementById('qty-milky-chocolate').textContent = milkQty;
+		// Card counters
+		document.getElementById('qty-chocolate').textContent = chocoQty;
+		document.getElementById('qty-milky-chocolate').textContent = milkQty;
 
-      // Sheet counters
-      document.getElementById('sheet-qty-chocolate').textContent = chocoQty;
-      document.getElementById('sheet-qty-milky-chocolate').textContent = milkQty;
+		// Sheet counters
+		document.getElementById('sheet-qty-chocolate').textContent = chocoQty;
+		document.getElementById('sheet-qty-milky-chocolate').textContent = milkQty;
 
-      // Totals
-      const formattedTotal = `RM ${subtotal.toFixed(2)}`;
-      document.getElementById('floating-bag-count').textContent = totalCount;
-      document.getElementById('floating-bag-total').textContent = formattedTotal;
-      document.getElementById('sheet-grand-total').textContent = formattedTotal;
+		// Totals
+		const formattedTotal = `RM ${subtotal.toFixed(2)}`;
+		document.getElementById('floating-bag-count').textContent = totalCount;
+		document.getElementById('floating-bag-total').textContent = formattedTotal;
+		document.getElementById('sheet-grand-total').textContent = formattedTotal;
 
-      // Floating bottom pill visibility
-      const bar = document.getElementById('floating-bag-bar');
-      if (totalCount > 0 && !state.sheetOpen) {
-        bar.classList.add('visible');
-      } else {
-        bar.classList.remove('visible');
-      }
-    }
+		// Floating bottom pill visibility
+		const bar = document.getElementById('floating-bag-bar');
+		if (totalCount > 0 && !state.sheetOpen) {
+		bar.classList.add('visible');
+		} else {
+		bar.classList.remove('visible');
+		}
+		}
 
-    /**
-     * ============================================================================
-     * 3. FULFILMENT SEGMENTED CONTROL & PICKUP CHIPS
-     * ============================================================================
-     */
-    function setFulfilment(mode) {
-      state.fulfilment = mode;
-      const segPickup = document.getElementById('seg-pickup');
-      const segDelivery = document.getElementById('seg-delivery');
-      const segPostage = document.getElementById('seg-postage');
-      const pickupBox = document.getElementById('pickup-options-box');
-      const deliveryBox = document.getElementById('delivery-options-box');
-      const banner = document.getElementById('delivery-info-banner');
-      const addrLabel = document.getElementById('address-label');
-      const feeNote = document.getElementById('sheet-fee-note');
+		/**
+		* ============================================================================
+		* 3. FULFILMENT, PICKUP CHIPS & PAYMENT METHOD
+		* ============================================================================
+		*/
+		function setFulfilment(mode) {
+		state.fulfilment = mode;
+		const segPickup = document.getElementById('seg-pickup');
+		const segDelivery = document.getElementById('seg-delivery');
+		const segPostage = document.getElementById('seg-postage');
+		const pickupBox = document.getElementById('pickup-options-box');
+		const deliveryBox = document.getElementById('delivery-options-box');
+		const banner = document.getElementById('delivery-info-banner');
+		const addrLabel = document.getElementById('address-label');
+		const feeNote = document.getElementById('sheet-fee-note');
 
-      [segPickup, segDelivery, segPostage].forEach(btn => {
-        btn.classList.remove('bg-white', 'text-cocoa-espresso', 'shadow-sm');
-        btn.classList.add('text-cocoa-espresso/75');
-      });
+		[segPickup, segDelivery, segPostage].forEach(btn => {
+		btn.classList.remove('bg-white', 'text-cocoa-espresso', 'shadow-sm');
+		btn.classList.add('text-cocoa-espresso/75');
+		});
 
-      const activeBtn = mode === 'pickup' ? segPickup : mode === 'delivery' ? segDelivery : segPostage;
-      activeBtn.classList.add('bg-white', 'text-cocoa-espresso', 'shadow-sm');
-      activeBtn.classList.remove('text-cocoa-espresso/75');
+		const activeBtn = mode === 'pickup' ? segPickup : mode === 'delivery' ? segDelivery : segPostage;
+		activeBtn.classList.add('bg-white', 'text-cocoa-espresso', 'shadow-sm');
+		activeBtn.classList.remove('text-cocoa-espresso/75');
 
-      if (mode === 'pickup') {
-        pickupBox.classList.remove('hidden');
-        deliveryBox.classList.add('hidden');
-        feeNote.textContent = `Pickup: ${state.pickupSpot} (Free)`;
-      } else if (mode === 'delivery') {
-        pickupBox.classList.add('hidden');
-        deliveryBox.classList.remove('hidden');
-        banner.innerHTML = '🛵 <strong>Delivery / COD available</strong> — fee charged according to location (confirmed by Nely via WhatsApp).';
-        addrLabel.textContent = 'Delivery Location / Address *';
-        feeNote.textContent = 'Delivery / COD: Fee charged by location';
-      } else {
-        pickupBox.classList.add('hidden');
-        deliveryBox.classList.remove('hidden');
-        banner.innerHTML = '📦 <strong>Postage available</strong> — postage fee charged according to location/weight (confirmed by Nely via WhatsApp).';
-        addrLabel.textContent = 'Full Postage Address & Postcode *';
-        feeNote.textContent = 'Postage: Fee charged by location';
-      }
-    }
+		if (mode === 'pickup') {
+		pickupBox.classList.remove('hidden');
+		deliveryBox.classList.add('hidden');
+		feeNote.textContent = `Pickup: ${state.pickupSpot} (Free)`;
+		} else if (mode === 'delivery') {
+		pickupBox.classList.add('hidden');
+		deliveryBox.classList.remove('hidden');
+		banner.innerHTML = '🛵 <strong>Delivery / COD available</strong> — fee charged according to location (confirmed by Nely via WhatsApp).';
+		addrLabel.textContent = 'Delivery Location / Address *';
+		feeNote.textContent = 'Delivery / COD: Fee charged by location';
+		} else {
+		pickupBox.classList.add('hidden');
+		deliveryBox.classList.remove('hidden');
+		banner.innerHTML = '📦 <strong>Postage available</strong> — postage fee charged according to location/weight (confirmed by Nely via WhatsApp).';
+		addrLabel.textContent = 'Full Postage Address & Postcode *';
+		feeNote.textContent = 'Postage: Fee charged by location';
+		}
+		}
 
-    function setPickupSpot(spot) {
-      state.pickupSpot = spot;
-      const chipUptm = document.getElementById('chip-uptm');
-      const chipShamelin = document.getElementById('chip-shamelin');
+		function setPickupSpot(spot) {
+		state.pickupSpot = spot;
+		const chipUptm = document.getElementById('chip-uptm');
+		const chipShamelin = document.getElementById('chip-shamelin');
 
-      if (spot === 'UPTM Campus') {
-        chipUptm.classList.add('border-raspberry', 'bg-raspberry-soft/75');
-        chipUptm.classList.remove('border-transparent', 'bg-white/85');
-        chipShamelin.classList.remove('border-raspberry', 'bg-raspberry-soft/75');
-        chipShamelin.classList.add('border-transparent', 'bg-white/85');
-      } else {
-        chipShamelin.classList.add('border-raspberry', 'bg-raspberry-soft/75');
-        chipShamelin.classList.remove('border-transparent', 'bg-white/85');
-        chipUptm.classList.remove('border-raspberry', 'bg-raspberry-soft/75');
-        chipUptm.classList.add('border-transparent', 'bg-white/85');
-      }
+		if (spot === 'UPTM Campus') {
+		chipUptm.classList.add('border-raspberry', 'bg-raspberry-soft/75');
+		chipUptm.classList.remove('border-transparent', 'bg-white/85');
+		chipShamelin.classList.remove('border-raspberry', 'bg-raspberry-soft/75');
+		chipShamelin.classList.add('border-transparent', 'bg-white/85');
+		} else {
+		chipShamelin.classList.add('border-raspberry', 'bg-raspberry-soft/75');
+		chipShamelin.classList.remove('border-transparent', 'bg-white/85');
+		chipUptm.classList.remove('border-raspberry', 'bg-raspberry-soft/75');
+		chipUptm.classList.add('border-transparent', 'bg-white/85');
+		}
 
-      if (state.fulfilment === 'pickup') {
-        document.getElementById('sheet-fee-note').textContent = `Pickup: ${spot} (Free)`;
-      }
-    }
+		if (state.fulfilment === 'pickup') {
+		document.getElementById('sheet-fee-note').textContent = `Pickup: ${spot} (Free)`;
+		}
+		}
 
-    /**
-     * ============================================================================
-     * 4. VALIDATION & WHATSAPP GENERATION
-     * ============================================================================
-     */
-    function validateOrderForm() {
-      const { totalCount } = getTotals();
-      if (totalCount === 0) {
-        showToast('Please add at least 1 Choco Jar first!', '🍫');
-        return false;
-      }
+		function setPaymentMethod(method) {
+		state.paymentMethod = method;
+		const btnCod = document.getElementById('pay-cod');
+		const btnQr = document.getElementById('pay-qr');
+		const qrBox = document.getElementById('qr-transfer-box');
 
-      const nameEl = document.getElementById('input-name');
-      const phoneEl = document.getElementById('input-phone');
-      const addrEl = document.getElementById('input-address');
+		[btnCod, btnQr].forEach(btn => {
+		btn.classList.remove('bg-white', 'text-cocoa-espresso', 'shadow-sm');
+		btn.classList.add('text-cocoa-espresso/75');
+		});
 
-      if (!nameEl.value.trim()) {
-        nameEl.focus();
-        showToast('Please enter your name!', '✍️');
-        return false;
-      }
+		const activeBtn = method === 'COD' ? btnCod : btnQr;
+		activeBtn.classList.add('bg-white', 'text-cocoa-espresso', 'shadow-sm');
+		activeBtn.classList.remove('text-cocoa-espresso/75');
 
-      if (!phoneEl.value.trim()) {
-        phoneEl.focus();
-        showToast('Please enter your phone / WhatsApp number!', '📱');
-        return false;
-      }
+		if (method === 'QR / Bank Transfer') {
+		qrBox.classList.remove('hidden');
+		} else {
+		qrBox.classList.add('hidden');
+		}
+		}
 
-      if ((state.fulfilment === 'delivery' || state.fulfilment === 'postage') && !addrEl.value.trim()) {
-        addrEl.focus();
-        showToast('Please enter your delivery/postage location!', '📍');
-        return false;
-      }
+		function copyBankAccount() {
+		const accNo = document.getElementById('bank-acc-no').textContent.trim();
+		navigator.clipboard.writeText(accNo);
+		showToast('Copied Bank Islam account number!', '📋');
+		}
 
-      return true;
-    }
+		function handleReceiptUpload(event) {
+		const file = event.target.files[0];
+		const preview = document.getElementById('receipt-preview');
+		const fileLabel = document.getElementById('receipt-file-label');
 
-    function buildOrderSummaryText() {
-      const { chocoQty, milkQty, subtotal } = getTotals();
-      const name = document.getElementById('input-name').value.trim();
-      const phone = document.getElementById('input-phone').value.trim();
-      const address = document.getElementById('input-address').value.trim();
-      const notes = document.getElementById('input-notes').value.trim();
+		if (!file) {
+		state.receiptBase64 = '';
+		state.receiptName = '';
+		preview.classList.add('hidden');
+		fileLabel.classList.add('hidden');
+		return;
+		}
 
-      const itemLines = [];
-      if (chocoQty > 0) {
-        itemLines.push(`• Chocolate (Callebaut 811) x${chocoQty} — RM ${(chocoQty * PRICES.chocolate).toFixed(2)}`);
-      }
-      if (milkQty > 0) {
-        itemLines.push(`• Milk Chocolate (Callebaut 823) x${milkQty} — RM ${(milkQty * PRICES['milk-chocolate']).toFixed(2)}`);
-      }
+		state.receiptName = file.name;
+		fileLabel.textContent = `✅ Attached: ${file.name}`;
+		fileLabel.classList.remove('hidden');
 
-      const fulfilmentLine = state.fulfilment === 'pickup'
-        ? `Pickup: ${state.pickupSpot} (Free)`
-        : state.fulfilment === 'delivery'
-          ? `Delivery / COD — fee by location (${address})`
-          : `Postage — fee by location (${address})`;
+		const reader = new FileReader();
+		reader.onload = function (e) {
+		state.receiptBase64 = e.target.result;
+		if (file.type.startsWith('image/')) {
+		preview.src = e.target.result;
+		preview.classList.remove('hidden');
+		} else {
+		preview.classList.add('hidden');
+		}
+		};
+		reader.readAsDataURL(file);
+		}
 
-      const lines = [
-        '🍫 *NEW FOURMELT ORDER (@four.melt)* 🎀',
-        '_"made by four, melted for you"_',
-        '',
-        `👤 *Name:* ${name}`,
-        `📱 *Phone:* ${phone}`,
-        '',
-        '🛍️ *Order Items (First 50 Promo):*',
-        ...itemLines,
-        '🎁 *Freebies:* Free Cute Spoon & Free Wet Tissues',
-	  '',
-	  `💰 *Subtotal:* RM ${subtotal.toFixed(2)}`,
-	  `🚚 *Fulfilment:* ${fulfilmentLine}`
-	  ];
+		/**
+		* ============================================================================
+		* 4. VALIDATION & WHATSAPP GENERATION
+		* ============================================================================
+		*/
+		function validateOrderForm() {
+		const { totalCount } = getTotals();
+		if (totalCount === 0) {
+		showToast('Please add at least 1 Choco Jar first!', '🍫');
+		return false;
+		}
 
-	  if (notes) {
-	  lines.push(`📝 *Notes:* ${notes}`);
-	  }
+		const nameEl = document.getElementById('input-name');
+		const phoneEl = document.getElementById('input-phone');
+		const addrEl = document.getElementById('input-address');
 
-	  return lines.join('\n');
-	  }
+		if (!nameEl.value.trim()) {
+		nameEl.focus();
+		showToast('Please enter your name!', '✍️');
+		return false;
+		}
 
-	  function checkoutWhatsApp() {
-	  if (!validateOrderForm()) return;
-	  const summary = buildOrderSummaryText();
-	  const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summary)}`;
+		if (!phoneEl.value.trim()) {
+		phoneEl.focus();
+		showToast('Please enter your phone / WhatsApp number!', '📱');
+		return false;
+		}
 
-	  // Attempt silent background log to Sheet if configured, but always open WhatsApp
-	  silentSheetLog();
-	  window.open(waUrl, '_blank', 'noopener,noreferrer');
-	  }
+		if ((state.fulfilment === 'delivery' || state.fulfilment === 'postage') && !addrEl.value.trim()) {
+		addrEl.focus();
+		showToast('Please enter your delivery/postage location!', '📍');
+		return false;
+		}
 
-	  /**
-	  * ============================================================================
-	  * 5. SELLER GOOGLE APPS SCRIPT CONFIG
-	  * ============================================================================
-	  */
-	  function loadSheetConfig() {
-	  const defaults = {
-	  scriptUrl: 'https://script.google.com/macros/s/AKfycbz-wOS4O2MfHUlE2o08iR8zShp2Ar0ICDNwHzPnw3ZzcbAti27U7ixdYrTvrhdS9Dcr/exec', // PASTE APPS SCRIPT URL HERE TO HARDCODE IT
-	  };
-	  try {
-	  return { ...defaults, ...JSON.parse(localStorage.getItem('fourmelt_sheet_cfg') || '{}') };
-	  } catch (e) {
-	  return defaults;
-	  }
-	  }
+		if (state.paymentMethod === 'QR / Bank Transfer' && !state.receiptBase64) {
+		document.getElementById('input-receipt').focus();
+		showToast('Please upload your payment receipt first!', '🧾');
+		return false;
+		}
 
-	  function saveSheetConfig() {
-	  const cfg = {
-	  scriptUrl: document.getElementById('cfg-script-url').value.trim(),
-	  };
-	  try {
-	  localStorage.setItem('fourmelt_sheet_cfg', JSON.stringify(cfg));
-	  showToast('Google Sheets Web App link saved!', '✅');
-	  } catch (e) {
-	  showToast('Could not save settings locally', '⚠️');
-	  }
-	  }
+		return true;
+		}
 
-	  function hydrateSheetConfigInputs() {
-	  const cfg = loadSheetConfig();
-	  if (cfg.scriptUrl) document.getElementById('cfg-script-url').value = cfg.scriptUrl;
-	  }
+		function buildOrderSummaryText() {
+		const { chocoQty, milkQty, subtotal } = getTotals();
+		const name = document.getElementById('input-name').value.trim();
+		const phone = document.getElementById('input-phone').value.trim();
+		const address = document.getElementById('input-address').value.trim();
+		const notes = document.getElementById('input-notes').value.trim();
 
-	  function silentSheetLog() {
-	  const cfg = loadSheetConfig();
-	  if (!cfg.scriptUrl) return false;
+		const itemLines = [];
+		if (chocoQty > 0) {
+		itemLines.push(`• Chocolate (Callebaut 811) x${chocoQty} — RM ${(chocoQty * PRICES.chocolate).toFixed(2)}`);
+		}
+		if (milkQty > 0) {
+		// FIXED: changed PRICES['milk-chocolate'] -> PRICES['milky-chocolate']
+		itemLines.push(`• Milk Chocolate (Callebaut 823) x${milkQty} — RM ${(milkQty * PRICES['milky-chocolate']).toFixed(2)}`);
+		}
 
-	  const { chocoQty, milkQty } = getTotals();
-	  const name = document.getElementById('input-name').value.trim();
-	  const phone = document.getElementById('input-phone').value.trim();
-	  const address = document.getElementById('input-address').value.trim();
-	  const notes = document.getElementById('input-notes').value.trim();
+		const fulfilmentLine = state.fulfilment === 'pickup'
+		? `Pickup: ${state.pickupSpot} (Free)`
+		: state.fulfilment === 'delivery'
+		? `Delivery / COD — fee by location (${address})`
+		: `Postage — fee by location (${address})`;
 
-	  const fulfilmentText = state.fulfilment === 'pickup'
-	  ? `Pickup: ${state.pickupSpot}`
-	  : `${state.fulfilment === 'delivery' ? 'Delivery/COD' : 'Postage'}: ${address}`;
+		const paymentLine = state.paymentMethod === 'QR / Bank Transfer'
+		? `QR / Bank Transfer (Receipt uploaded: ${state.receiptName})`
+		: 'Cash on Delivery (COD)';
 
-	  const notesWithFulfilment = notes
-	  ? `${fulfilmentText} | Note: ${notes}`
-	  : fulfilmentText;
+		const lines = [
+		'🍫 *NEW FOURMELT ORDER (@four.melt)* 🎀',
+		'_"made by four, melted for you"_',
+		'',
+		`👤 *Name:* ${name}`,
+		`📱 *Phone:* ${phone}`,
+		'',
+		'🛍️ *Order Items (First 50 Promo):*',
+		...itemLines,
+		'🎁 *Freebies:* Free Cute Spoon & Free Wet Tissues',
+		'',
+		`💰 *Subtotal:* RM ${subtotal.toFixed(2)}`,
+		`🚚 *Fulfilment:* ${fulfilmentLine}`,
+		`💳 *Payment:* ${paymentLine}`
+		];
 
-	  try {
-	  fetch(cfg.scriptUrl, {
-	  method: 'POST',
-	  mode: 'no-cors',
-	  headers: { 'Content-Type': 'application/json' },
-	  body: JSON.stringify({
-	  name,
-	  phone,
-	  chocoQty,
-	  milkQty,
-	  notesWithFulfilment
-	  })
-	  });
-	  return true;
-	  } catch (e) {
-	  return false;
-	  }
-	  }
+		if (notes) {
+		lines.push(`📝 *Notes:* ${notes}`);
+		}
 
-	  async function checkoutGoogleForm() {
-	  if (!validateOrderForm()) return;
+		return lines.join('\n');
+		}
 
-	  const cfg = loadSheetConfig();
-	  if (!cfg.scriptUrl) {
-	  showToast('No Web App URL configured. Please add one in Seller Setup.', '⚠️');
-	  return;
-	  }
+		function checkoutWhatsApp() {
+		if (!validateOrderForm()) return;
+		const summary = buildOrderSummaryText();
+		const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summary)}`;
 
-	  silentSheetLog();
-	  showToast('Order successfully logged to Google Sheets!', '📊');
+		silentSheetLog();
+		window.open(waUrl, '_blank', 'noopener,noreferrer');
+		}
 
-	  // Close sheet
-	  setTimeout(() => closeOrderSheet(), 1500);
-	  }
+		/**
+		* ============================================================================
+		* 5. SELLER GOOGLE APPS SCRIPT CONFIG
+		* ============================================================================
+		*/
+		function loadSheetConfig() {
+		const defaults = {
+		scriptUrl: 'https://script.google.com/macros/s/AKfycbz-wOS4O2MfHUlE2o08iR8zShp2Ar0ICDNwHzPnw3ZzcbAti27U7ixdYrTvrhdS9Dcr/exec',
+		};
+		try {
+		return { ...defaults, ...JSON.parse(localStorage.getItem('fourmelt_sheet_cfg') || '{}') };
+		} catch (e) {
+		return defaults;
+		}
+		}
 
-	  /**
-	  * ============================================================================
-	  * 6. APPLE FLUID SPRING PHYSICS (DRAGGABLE HERO + GESTURE ORDER SHEET)
-	  * ============================================================================
-	  */
-	  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		function saveSheetConfig() {
+		const cfg = {
+		scriptUrl: document.getElementById('cfg-script-url').value.trim(),
+		};
+		try {
+		localStorage.setItem('fourmelt_sheet_cfg', JSON.stringify(cfg));
+		showToast('Google Sheets Web App link saved!', '✅');
+		} catch (e) {
+		showToast('Could not save settings locally', '⚠️');
+		}
+		}
 
-	  class Spring1D {
-	  constructor(value = 0, stiffness = 240, damping = 20) {
-	  this.value = value;
-	  this.target = value;
-	  this.velocity = 0;
-	  this.stiffness = stiffness;
-	  this.damping = damping;
-	  }
-	  step(dt) {
-	  const force = -this.stiffness * (this.value - this.target);
-	  const damp = -this.damping * this.velocity;
-	  this.velocity += (force + damp) * dt;
-	  this.value += this.velocity * dt;
-	  }
-	  }
+		function hydrateSheetConfigInputs() {
+		const cfg = loadSheetConfig();
+		if (cfg.scriptUrl && document.getElementById('cfg-script-url')) {
+		document.getElementById('cfg-script-url').value = cfg.scriptUrl;
+		}
+		}
 
-	  function initDraggableHeroActors() {
-	  if (prefersReducedMotion) return;
+		function silentSheetLog() {
+		const cfg = loadSheetConfig();
+		if (!cfg.scriptUrl) return false;
 
-	  const stage = document.getElementById('hero-physics-stage');
-	  const actors = document.querySelectorAll('[data-spring-actor]');
-	  const controllers = [];
+		const { chocoQty, milkQty } = getTotals();
+		const name = document.getElementById('input-name').value.trim();
+		const phone = document.getElementById('input-phone').value.trim();
+		const address = document.getElementById('input-address').value.trim();
+		const notes = document.getElementById('input-notes').value.trim();
 
-	  actors.forEach(el => {
-	  const computed = getComputedStyle(el);
-	  const baseX = parseFloat(computed.getPropertyValue('--base-x')) || 0;
-	  const baseY = parseFloat(computed.getPropertyValue('--base-y')) || 0;
-	  const baseRot = parseFloat(computed.getPropertyValue('--base-rot')) || 0;
+		const fulfilmentText = state.fulfilment === 'pickup'
+		? `Pickup: ${state.pickupSpot}`
+		: `${state.fulfilment === 'delivery' ? 'Delivery/COD' : 'Postage'}: ${address}`;
 
-	  const sx = new Spring1D(baseX, 230, 19);
-	  const sy = new Spring1D(baseY, 230, 19);
-	  const srot = new Spring1D(baseRot, 210, 18);
-	  const sscale = new Spring1D(1, 320, 22);
+		const notesWithFulfilment = notes
+		? `${fulfilmentText} | Note: ${notes}`
+		: fulfilmentText;
 
-	  let isDragging = false;
-	  let grabOffsetX = 0;
-	  let grabOffsetY = 0;
-	  let trail = [];
+		try {
+		fetch(cfg.scriptUrl, {
+		method: 'POST',
+		mode: 'no-cors',
+		headers: { 'Content-Type': 'text/plain' },
+		body: JSON.stringify({
+		name,
+		phone,
+		chocoQty,
+		milkQty,
+		notesWithFulfilment,
+		paymentMethod: state.paymentMethod,
+		receiptBase64: state.receiptBase64,
+		receiptName: state.receiptName
+		})
+		});
+		return true;
+		} catch (e) {
+		return false;
+		}
+		}
 
-	  el.addEventListener('pointerdown', e => {
-	  e.preventDefault();
-	  el.setPointerCapture(e.pointerId);
-	  isDragging = true;
+		async function checkoutGoogleForm() {
+		if (!validateOrderForm()) return;
 
-	  const rect = stage.getBoundingClientRect();
-	  const cx = rect.left + rect.width / 2;
-	  const cy = rect.top + rect.height / 2;
+		const cfg = loadSheetConfig();
+		if (!cfg.scriptUrl) {
+		showToast('No Web App URL configured. Please add one in Seller Setup.', '⚠️');
+		return;
+		}
 
-	  grabOffsetX = (e.clientX - cx) - sx.value;
-	  grabOffsetY = (e.clientY - cy) - sy.value;
-	  sx.velocity = 0;
-	  sy.velocity = 0;
-	  sscale.target = 1.08;
-	  trail = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
-	  });
+		silentSheetLog();
+		showToast('Order & receipt logged to Google Sheets!', '📊');
+		setTimeout(() => closeOrderSheet(), 1500);
+		}
 
-	  el.addEventListener('pointermove', e => {
-	  if (!isDragging) return;
-	  const rect = stage.getBoundingClientRect();
-	  const cx = rect.left + rect.width / 2;
-	  const cy = rect.top + rect.height / 2;
+		/**
+		* ============================================================================
+		* 6. APPLE FLUID SPRING PHYSICS (DRAGGABLE HERO + GESTURE ORDER SHEET)
+		* ============================================================================
+		*/
+		const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-	  const nx = (e.clientX - cx) - grabOffsetX;
-	  const ny = (e.clientY - cy) - grabOffsetY;
+		class Spring1D {
+		constructor(value = 0, stiffness = 240, damping = 20) {
+		this.value = value;
+		this.target = value;
+		this.velocity = 0;
+		this.stiffness = stiffness;
+		this.damping = damping;
+		}
+		step(dt) {
+		const force = -this.stiffness * (this.value - this.target);
+		const damp = -this.damping * this.velocity;
+		this.velocity += (force + damp) * dt;
+		this.value += this.velocity * dt;
+		}
+		}
 
-	  sx.value = nx;
-	  sx.target = nx;
-	  sy.value = ny;
-	  sy.target = ny;
-	  srot.target = baseRot + Math.max(-24, Math.min(24, (nx - baseX) * 0.08));
+		function initDraggableHeroActors() {
+		if (prefersReducedMotion) return;
 
-	  trail.push({ x: e.clientX, y: e.clientY, t: performance.now() });
-	  if (trail.length > 5) trail.shift();
-	  });
+		const stage = document.getElementById('hero-physics-stage');
+		const actors = document.querySelectorAll('[data-spring-actor]');
+		const controllers = [];
 
-	  const endDrag = () => {
-	  if (!isDragging) return;
-	  isDragging = false;
-	  let vx = 0;
-	  let vy = 0;
-	  if (trail.length >= 2) {
-	  const first = trail[0];
-	  const last = trail[trail.length - 1];
-	  const dt = (last.t - first.t) / 1000;
-	  if (dt > 0.004) {
-	  vx = Math.max(-1800, Math.min(1800, (last.x - first.x) / dt));
-	  vy = Math.max(-1800, Math.min(1800, (last.y - first.y) / dt));
-	  }
-	  }
-	  sx.velocity = vx;
-	  sy.velocity = vy;
-	  sx.target = baseX;
-	  sy.target = baseY;
-	  srot.target = baseRot;
-	  sscale.target = 1;
-	  };
+		actors.forEach(el => {
+		const computed = getComputedStyle(el);
+		const baseX = parseFloat(computed.getPropertyValue('--base-x')) || 0;
+		const baseY = parseFloat(computed.getPropertyValue('--base-y')) || 0;
+		const baseRot = parseFloat(computed.getPropertyValue('--base-rot')) || 0;
 
-	  el.addEventListener('pointerup', endDrag);
-	  el.addEventListener('pointercancel', endDrag);
+		const sx = new Spring1D(baseX, 230, 19);
+		const sy = new Spring1D(baseY, 230, 19);
+		const srot = new Spring1D(baseRot, 210, 18);
+		const sscale = new Spring1D(1, 320, 22);
 
-	  controllers.push({
-	  update(dt) {
-	  if (!isDragging) {
-	  sx.step(dt);
-	  sy.step(dt);
-	  }
-	  srot.step(dt);
-	  sscale.step(dt);
-	  el.style.transform = `translate3d(${sx.value.toFixed(2)}px, ${sy.value.toFixed(2)}px, 0) rotate(${srot.value.toFixed(2)}deg) scale(${sscale.value.toFixed(3)})`;
-	  }
-	  });
-	  });
+		let isDragging = false;
+		let grabOffsetX = 0;
+		let grabOffsetY = 0;
+		let trail = [];
 
-	  let lastTime = performance.now();
-	  function loop(now) {
-	  const dt = Math.min(0.032, (now - lastTime) / 1000);
-	  lastTime = now;
-	  for (let i = 0; i < controllers.length; i++) {
-          controllers[i].update(dt);
-        }
-        requestAnimationFrame(loop);
+		el.addEventListener('pointerdown', e => {
+		e.preventDefault();
+		el.setPointerCapture(e.pointerId);
+		isDragging = true;
+
+		const rect = stage.getBoundingClientRect();
+		const cx = rect.left + rect.width / 2;
+		const cy = rect.top + rect.height / 2;
+
+		grabOffsetX = (e.clientX - cx) - sx.value;
+		grabOffsetY = (e.clientY - cy) - sy.value;
+		sx.velocity = 0;
+		sy.velocity = 0;
+		sscale.target = 1.08;
+		trail = [{ x: e.clientX, y: e.clientY, t: performance.now() }];
+		});
+
+		el.addEventListener('pointermove', e => {
+		if (!isDragging) return;
+		const rect = stage.getBoundingClientRect();
+		const cx = rect.left + rect.width / 2;
+		const cy = rect.top + rect.height / 2;
+
+		const nx = (e.clientX - cx) - grabOffsetX;
+		const ny = (e.clientY - cy) - grabOffsetY;
+
+		sx.value = nx;
+		sx.target = nx;
+		sy.value = ny;
+		sy.target = ny;
+		srot.target = baseRot + Math.max(-24, Math.min(24, (nx - baseX) * 0.08));
+
+		trail.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+		if (trail.length > 5) trail.shift();
+		});
+
+		const endDrag = () => {
+		if (!isDragging) return;
+		isDragging = false;
+		let vx = 0;
+		let vy = 0;
+		if (trail.length >= 2) {
+		const first = trail[0];
+		const last = trail[trail.length - 1];
+		const dt = (last.t - first.t) / 1000;
+		if (dt > 0.004) {
+		vx = Math.max(-1800, Math.min(1800, (last.x - first.x) / dt));
+		vy = Math.max(-1800, Math.min(1800, (last.y - first.y) / dt));
+		}
+		}
+		sx.velocity = vx;
+		sy.velocity = vy;
+		sx.target = baseX;
+		sy.target = baseY;
+		srot.target = baseRot;
+		sscale.target = 1;
+		};
+
+		el.addEventListener('pointerup', endDrag);
+		el.addEventListener('pointercancel', endDrag);
+
+		controllers.push({
+		update(dt) {
+		if (!isDragging) {
+		sx.step(dt);
+		sy.step(dt);
+		}
+		srot.step(dt);
+		sscale.step(dt);
+		el.style.transform = `translate3d(${sx.value.toFixed(2)}px, ${sy.value.toFixed(2)}px, 0) rotate(${srot.value.toFixed(2)}deg) scale(${sscale.value.toFixed(3)})`;
+		}
+		});
+		});
+
+		let lastTime = performance.now();
+		function loop(now) {
+		const dt = Math.min(0.032, (now - lastTime) / 1000);
+		lastTime = now;
+		for (let i = 0; i < controllers.length; i++) {
+        controllers[i].update(dt);
       }
       requestAnimationFrame(loop);
     }
+    requestAnimationFrame(loop);
+  }
 
-    // Gesture-Driven Bottom Order Sheet
-    const orderSheet = document.getElementById('order-sheet');
-    const sheetBackdrop = document.getElementById('sheet-backdrop');
-    const sheetDragHandle = document.getElementById('sheet-drag-handle');
+  // Gesture-Driven Bottom Order Sheet
+  const orderSheet = document.getElementById('order-sheet');
+  const sheetBackdrop = document.getElementById('sheet-backdrop');
+  const sheetDragHandle = document.getElementById('sheet-drag-handle');
 
-    function rubberBand(overshoot, dimension = 420) {
-      const c = 0.55;
-      return (overshoot * dimension * c) / (dimension + c * Math.abs(overshoot));
-    }
+  function rubberBand(overshoot, dimension = 420) {
+    const c = 0.55;
+    return (overshoot * dimension * c) / (dimension + c * Math.abs(overshoot));
+  }
 
-    function projectVelocity(currentPos, velocityPxPerSec, decelerationRate = 0.998) {
-      return currentPos + (velocityPxPerSec / 1000) * decelerationRate / (1 - decelerationRate);
-    }
+  function projectVelocity(currentPos, velocityPxPerSec, decelerationRate = 0.998) {
+    return currentPos + (velocityPxPerSec / 1000) * decelerationRate / (1 - decelerationRate);
+  }
 
-    const sheetSpring = {
-      currentY: window.innerHeight,
-      targetY: window.innerHeight,
-      velocityY: 0,
-      isDragging: false,
-      animating: false
-    };
+  const sheetSpring = {
+    currentY: window.innerHeight,
+    targetY: window.innerHeight,
+    velocityY: 0,
+    isDragging: false,
+    animating: false
+  };
 
-    function animateOrderSheet() {
-      if (!sheetSpring.animating) return;
+  function animateOrderSheet() {
+    if (!sheetSpring.animating) return;
 
-      if (!sheetSpring.isDragging) {
-        const dt = 1 / 60;
-        const stiffness = 295;
-        const damping = 28;
-        const force = -stiffness * (sheetSpring.currentY - sheetSpring.targetY);
-        const damp = -damping * sheetSpring.velocityY;
-        sheetSpring.velocityY += (force + damp) * dt;
-        sheetSpring.currentY += sheetSpring.velocityY * dt;
+    if (!sheetSpring.isDragging) {
+      const dt = 1 / 60;
+      const stiffness = 295;
+      const damping = 28;
+      const force = -stiffness * (sheetSpring.currentY - sheetSpring.targetY);
+      const damp = -damping * sheetSpring.velocityY;
+      sheetSpring.velocityY += (force + damp) * dt;
+      sheetSpring.currentY += sheetSpring.velocityY * dt;
 
-        if (Math.abs(sheetSpring.currentY - sheetSpring.targetY) < 0.4 && Math.abs(sheetSpring.velocityY) < 1) {
-          sheetSpring.currentY = sheetSpring.targetY;
-          sheetSpring.velocityY = 0;
-          sheetSpring.animating = false;
+      if (Math.abs(sheetSpring.currentY - sheetSpring.targetY) < 0.4 && Math.abs(sheetSpring.velocityY) < 1) {
+        sheetSpring.currentY = sheetSpring.targetY;
+        sheetSpring.velocityY = 0;
+        sheetSpring.animating = false;
 
-          if (sheetSpring.targetY > 100) {
-            orderSheet.style.transform = 'translate3d(0, 105%, 0)';
-            state.sheetOpen = false;
-            document.body.classList.remove('sheet-open');
-            sheetBackdrop.classList.remove('active');
-            syncAllUI();
-            return;
-          }
+        if (sheetSpring.targetY > 100) {
+          orderSheet.style.transform = 'translate3d(0, 105%, 0)';
+          state.sheetOpen = false;
+          document.body.classList.remove('sheet-open');
+          sheetBackdrop.classList.remove('active');
+          syncAllUI();
+          return;
         }
       }
-
-      orderSheet.style.transform = `translate3d(0, ${sheetSpring.currentY.toFixed(2)}px, 0)`;
-      if (sheetSpring.animating) {
-        requestAnimationFrame(animateOrderSheet);
-      }
     }
 
-    function openOrderSheet() {
-      state.sheetOpen = true;
-      document.body.classList.add('sheet-open');
-      sheetBackdrop.classList.add('active');
+    orderSheet.style.transform = `translate3d(0, ${sheetSpring.currentY.toFixed(2)}px, 0)`;
+    if (sheetSpring.animating) {
+      requestAnimationFrame(animateOrderSheet);
+    }
+  }
+
+  function openOrderSheet() {
+    state.sheetOpen = true;
+    document.body.classList.add('sheet-open');
+    sheetBackdrop.classList.add('active');
+    syncAllUI();
+
+    if (prefersReducedMotion) {
+      orderSheet.style.transform = 'translate3d(0, 0px, 0)';
+      return;
+    }
+
+    sheetSpring.currentY = orderSheet.offsetHeight || 580;
+    sheetSpring.targetY = 0;
+    sheetSpring.velocityY = 0;
+    sheetSpring.isDragging = false;
+    sheetSpring.animating = true;
+    requestAnimationFrame(animateOrderSheet);
+  }
+
+  function closeOrderSheet(releaseVy = 0) {
+    if (!state.sheetOpen) return;
+
+    if (prefersReducedMotion) {
+      orderSheet.style.transform = 'translate3d(0, 105%, 0)';
+      state.sheetOpen = false;
+      document.body.classList.remove('sheet-open');
+      sheetBackdrop.classList.remove('active');
       syncAllUI();
+      return;
+    }
 
-      if (prefersReducedMotion) {
-        orderSheet.style.transform = 'translate3d(0, 0px, 0)';
-        return;
-      }
+    sheetSpring.targetY = (orderSheet.offsetHeight || 600) + 40;
+    sheetSpring.velocityY = Math.max(0, releaseVy);
+    sheetSpring.isDragging = false;
+    sheetSpring.animating = true;
+    requestAnimationFrame(animateOrderSheet);
+  }
 
-      sheetSpring.currentY = orderSheet.offsetHeight || 580;
+  sheetBackdrop.addEventListener('click', () => closeOrderSheet());
+
+  let dragStartY = 0;
+  let dragStartSheetY = 0;
+  let dragTrail = [];
+
+  sheetDragHandle.addEventListener('pointerdown', e => {
+    if (!state.sheetOpen || prefersReducedMotion) return;
+    e.preventDefault();
+    sheetDragHandle.setPointerCapture(e.pointerId);
+    sheetSpring.isDragging = true;
+    sheetSpring.animating = true;
+    dragStartY = e.clientY;
+    dragStartSheetY = sheetSpring.currentY;
+    dragTrail = [{ y: e.clientY, t: performance.now() }];
+    requestAnimationFrame(animateOrderSheet);
+  });
+
+  sheetDragHandle.addEventListener('pointermove', e => {
+    if (!sheetSpring.isDragging) return;
+    const rawY = dragStartSheetY + (e.clientY - dragStartY);
+    sheetSpring.currentY = rawY < 0 ? rubberBand(rawY, 380) : rawY;
+    dragTrail.push({ y: e.clientY, t: performance.now() });
+    if (dragTrail.length > 5) dragTrail.shift();
+  });
+
+  function releaseSheetHandle() {
+    if (!sheetSpring.isDragging) return;
+    sheetSpring.isDragging = false;
+
+    let vy = 0;
+    if (dragTrail.length >= 2) {
+      const first = dragTrail[0];
+      const last = dragTrail[dragTrail.length - 1];
+      const dt = (last.t - first.t) / 1000;
+      if (dt > 0.004) vy = (last.y - first.y) / dt;
+    }
+
+    const projected = projectVelocity(sheetSpring.currentY, vy);
+    const height = orderSheet.offsetHeight || 540;
+
+    if (projected > height * 0.34 || sheetSpring.currentY > height * 0.45) {
+      closeOrderSheet(vy);
+    } else {
       sheetSpring.targetY = 0;
-      sheetSpring.velocityY = 0;
-      sheetSpring.isDragging = false;
-      sheetSpring.animating = true;
-      requestAnimationFrame(animateOrderSheet);
+      sheetSpring.velocityY = vy;
     }
+  }
 
-    function closeOrderSheet(releaseVy = 0) {
-      if (!state.sheetOpen) return;
+  sheetDragHandle.addEventListener('pointerup', releaseSheetHandle);
+  sheetDragHandle.addEventListener('pointercancel', releaseSheetHandle);
 
-      if (prefersReducedMotion) {
-        orderSheet.style.transform = 'translate3d(0, 105%, 0)';
-        state.sheetOpen = false;
-        document.body.classList.remove('sheet-open');
-        sheetBackdrop.classList.remove('active');
-        syncAllUI();
-        return;
-      }
+  /**
+   * ============================================================================
+   * 7. FLOATING TOAST NOTIFICATION
+   * ============================================================================
+   */
+  let toastTimeout = null;
+  function showToast(message, icon = '✨') {
+    const toast = document.getElementById('fluid-toast');
+    document.getElementById('toast-text').textContent = message;
+    document.getElementById('toast-icon').textContent = icon;
 
-      sheetSpring.targetY = (orderSheet.offsetHeight || 600) + 40;
-      sheetSpring.velocityY = Math.max(0, releaseVy);
-      sheetSpring.isDragging = false;
-      sheetSpring.animating = true;
-      requestAnimationFrame(animateOrderSheet);
-    }
+    toast.classList.remove('opacity-0', '-translate-y-3');
+    toast.classList.add('opacity-100', 'translate-y-0');
 
-    sheetBackdrop.addEventListener('click', () => closeOrderSheet());
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      toast.classList.remove('opacity-100', 'translate-y-0');
+      toast.classList.add('opacity-0', '-translate-y-3');
+    }, 2800);
+  }
 
-    let dragStartY = 0;
-    let dragStartSheetY = 0;
-    let dragTrail = [];
-
-    sheetDragHandle.addEventListener('pointerdown', e => {
-      if (!state.sheetOpen || prefersReducedMotion) return;
-      e.preventDefault();
-      sheetDragHandle.setPointerCapture(e.pointerId);
-      sheetSpring.isDragging = true;
-      sheetSpring.animating = true;
-      dragStartY = e.clientY;
-      dragStartSheetY = sheetSpring.currentY;
-      dragTrail = [{ y: e.clientY, t: performance.now() }];
-      requestAnimationFrame(animateOrderSheet);
-    });
-
-    sheetDragHandle.addEventListener('pointermove', e => {
-      if (!sheetSpring.isDragging) return;
-      const rawY = dragStartSheetY + (e.clientY - dragStartY);
-      sheetSpring.currentY = rawY < 0 ? rubberBand(rawY, 380) : rawY;
-      dragTrail.push({ y: e.clientY, t: performance.now() });
-      if (dragTrail.length > 5) dragTrail.shift();
-    });
-
-    function releaseSheetHandle() {
-      if (!sheetSpring.isDragging) return;
-      sheetSpring.isDragging = false;
-
-      let vy = 0;
-      if (dragTrail.length >= 2) {
-        const first = dragTrail[0];
-        const last = dragTrail[dragTrail.length - 1];
-        const dt = (last.t - first.t) / 1000;
-        if (dt > 0.004) vy = (last.y - first.y) / dt;
-      }
-
-      const projected = projectVelocity(sheetSpring.currentY, vy);
-      const height = orderSheet.offsetHeight || 540;
-
-      if (projected > height * 0.34 || sheetSpring.currentY > height * 0.45) {
-        closeOrderSheet(vy);
-      } else {
-        sheetSpring.targetY = 0;
-        sheetSpring.velocityY = vy;
-      }
-    }
-
-    sheetDragHandle.addEventListener('pointerup', releaseSheetHandle);
-    sheetDragHandle.addEventListener('pointercancel', releaseSheetHandle);
-
-    /**
-     * ============================================================================
-     * 7. FLOATING TOAST NOTIFICATION
-     * ============================================================================
-     */
-    let toastTimeout = null;
-    function showToast(message, icon = '✨') {
-      const toast = document.getElementById('fluid-toast');
-      document.getElementById('toast-text').textContent = message;
-      document.getElementById('toast-icon').textContent = icon;
-
-      toast.classList.remove('opacity-0', '-translate-y-3');
-      toast.classList.add('opacity-100', 'translate-y-0');
-
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove('opacity-100', 'translate-y-0');
-        toast.classList.add('opacity-0', '-translate-y-3');
-      }, 2800);
-    }
-
-    // Boot Storefront
-    window.addEventListener('DOMContentLoaded', () => {
-      hydrateSheetConfigInputs();
-      syncAllUI();
-      initDraggableHeroActors();
-    });
-  </script>
+  // Boot Storefront
+  window.addEventListener('DOMContentLoaded', () => {
+    hydrateSheetConfigInputs();
+    syncAllUI();
+    initDraggableHeroActors();
+  });
+	</script>
 </body>
 </html>
